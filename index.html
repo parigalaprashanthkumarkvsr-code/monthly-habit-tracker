@@ -640,6 +640,59 @@ td.h2 .cell{color:var(--ink)!important}
   .vb-bar .vb-tools button{flex:1 1 40%}
 }
 
+/* Vision board tools */
+#vbModes{border-top:1px solid var(--line);padding:9px var(--pad);display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+#vbModeButtons,#vbPinStyles{display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0}
+#vbModes button{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;min-height:38px;background:transparent}
+#vbModes button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#vbModes svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#vbModeTip{color:color-mix(in srgb,var(--ink) 77%,var(--paper));font-size:15px;overflow-wrap:anywhere}
+#vbModes button:disabled{opacity:.45;cursor:default}
+#vbModes #vbPinStyles button{width:38px;padding:0;background:var(--paper);border:1px solid var(--line)}
+#vbModes #vbPinStyles [aria-pressed=true]{border:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper);background:var(--today)}
+#vbCards .vb-card[data-pin]:before{display:none}
+#vbCards .vb-card[data-pin] .vb-face{cursor:default}
+#vbCards .vb-card[data-pin] .vb-handle,#vision:is([data-tool=pin],[data-tool=pan]) .vb-handle,#vbShow .vb-handle{display:none!important}
+.vb-pin{pointer-events:none;display:inline-grid;place-content:center;position:relative;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0%,#fff8 10%,transparent 26%),radial-gradient(circle at 40% 30%,var(--head) 15%,var(--shade) 85%);box-shadow:inset 0 -2px 3px #0003,0 2px 1px #0004,2px 5px 4px #0003}
+[data-pin=red]{--head:#ff7362;--shade:#a51220}
+[data-pin=blue]{--head:#71c6f9;--shade:#1647ad}
+[data-pin=green]{--head:#7ee9af;--shade:#0b6255}
+[data-pin=gold]{--head:#ffe381;--shade:#a96608}
+#vbCards .vb-pin{position:absolute;width:clamp(18px,9cqi,26px);height:auto;aspect-ratio:1;top:0;left:50%;z-index:2;transform:translate(-50%,-40%)}
+#vision[data-tool=pin] #vbCards .vb-face{cursor:pointer;touch-action:manipulation}
+#vision[data-tool=pin] #vbCards .vb-card{touch-action:manipulation}
+#vision[data-tool=pin] #vbCards .vb-face:hover{outline:2px dashed var(--teal);outline-offset:3px}
+#vision[data-tool=grid] #vbCards{background-image:linear-gradient(#697b9770 1px,transparent 1px),linear-gradient(90deg,#697b9770 1px,transparent 1px);background-size:24px 24px}
+#vision[data-tool=pan] #vbSurface{max-height:62dvh;overscroll-behavior:contain;touch-action:pinch-zoom;cursor:grab}
+#vision[data-tool=pan] #vbCards .vb-face{cursor:grab;touch-action:pinch-zoom}
+#vision[data-tool=pan] #vbSurface:active,#vision[data-tool=pan] #vbCards .vb-face:active{cursor:grabbing}
+#vision[data-tool=pan] #vbStrip :is(#vbBack,#vbFront,#vbChange,#vbPinOne,#vbExtend,#vbFit){display:none}
+#vbShow{border:0;margin:0;color:#fff;background:#121318;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0}
+#vbShow[open]{display:flex;flex-direction:column}
+#vbShow::backdrop{background:#121318}
+body:has(#vbShow[open]){overflow:hidden}
+#vbShowBar{padding:10px 14px;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#vbShowBar button{background:#252631;border:1px solid #ffffff77;min-height:38px}
+#vbShow #vbSurface{margin-block:auto;background:transparent;border:0;overscroll-behavior:contain}
+#vbShow #vbCards .vb-card{outline:0;box-shadow:none;touch-action:auto}
+@container(max-width:650px){
+  #vbModes{gap:6px 10px;padding-inline:8px}
+  #vbModeButtons{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+  #vbModeButtons button{padding:5px 0;flex-direction:column;gap:3px;font-size:15px;overflow-wrap:anywhere}
+}
+@container(max-width:260px){
+  #vbModeButtons{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+#vision[data-tool=pin] #vbStrip :is(#vbChange,#vbBack,#vbFront,#vbExtend){display:none}
+#vision[data-tool=pan] #vbUndo{display:none}
+#vision[data-tool=pan] #vbSurface:has(#vbCards:empty){max-height:none;touch-action:auto;cursor:default}
+@container(max-width:650px){
+  #vision #vbStrip{gap:5px;padding-block:7px}
+  #vision #vbStrip button{font-size:14px;padding:4px 6px}
+  #vision #vbStrip #vbList{width:min(100%,138px);flex:auto;min-width:0}
+  #vision:is([data-tool=move],[data-tool=grid]) #vbModeTip{display:none}
+  #vision #vbModes{padding-block:6px}
+}
 </style>
 </head>
 <body>
@@ -754,12 +807,24 @@ td.h2 .cell{color:var(--ink)!important}
       <button id="vbDone" class="solid">Done</button>
     </div>
   </section>
+  <div id="vbModes">
+    <div id="vbModeButtons" role="group" aria-label="Board modes">
+      <button data-tool="move" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4M18 8l4 4-4 4"/></svg>Move</button>
+      <button data-tool="pin" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m14 3 7 7M15 4 9 9H5l-1 1 10 10 1-1v-4l5-6M9 15l-7 7"/></svg>Pin</button>
+      <button data-tool="grid" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>Grid</button>
+      <button data-tool="pan" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M7 14V6a1.6 1.6 0 0 1 3.2 0v5-7a1.6 1.6 0 0 1 3.2 0v7-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v6q0 8-7.5 8c-3 0-4.9-1.7-6.3-4l-3-5.5c-1-2 1.5-3 2.7-1.1Z"/></svg>Pan</button>
+      <button id="vbView" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></svg>View</button>
+    </div>
+    <div id="vbPinStyles" role="group" aria-label="Pin style" hidden></div>
+    <span id="vbModeTip" role="status"></span>
+  </div>
   <div id="vbStrip" class="vb-line" hidden>
     <select id="vbList" aria-label="Select a card"><option value="">Select a card</option></select>
     <button id="vbChange">Edit</button>
+    <button id="vbPinOne">Pin card</button>
     <button id="vbBack">Send to back</button>
     <button id="vbFront">Bring to front</button>
-    <button id="vbUndo">Undo move</button>
+    <button id="vbUndo">Undo</button>
     <button id="vbFit" aria-pressed="false">Fit board</button>
     <button id="vbExtend">+ Space</button>
   </div>
@@ -932,6 +997,9 @@ td.h2 .cell{color:var(--ink)!important}
   </form>
 </dialog>
 
+<dialog id="vbShow" aria-label="Vision Board preview">
+  <div id="vbShowBar"><button id="vbViewScale">Actual size</button><button id="vbExit" autofocus>Exit view</button></div>
+</dialog>
 <dialog id="vbEditor" aria-labelledby="vbHeading">
   <form id="vbForm">
     <div class="spreadHead"><h2 id="vbHeading"></h2><button type="button" id="vbClose" aria-label="Close editor">×</button></div>
@@ -1871,6 +1939,120 @@ const visionBoard=(()=>{
     return pref(key,structuredClone(value)).catch(e=>{status.textContent='Changes were not saved. '+failure(e)});
   }
   const saveLayout=()=>savePref('layout',{layout,extraHeight});
+  // These preferences only affect editing. Each card's pin is part of its saved layout.
+  const show=$('vbShow'),modes=$('vbModeButtons'),tip=$('vbModeTip');
+  let tool='move',pinColor='red',pan=null,showFit=true,scrollBefore;
+  const tips={
+    move:'Drag a card to move it. Pull a corner to resize.',
+    pin:'Pick a color, then tap a card to pin it. Tap again to release.',
+    grid:'Move or resize a card to snap it to the grid.',
+    pan:'Drag anywhere to look around without moving cards.'
+  };
+  const canArrange=()=>!show.open&&(tool==='move'||tool==='grid');
+  const locked=id=>!!layout[id]?.pin;
+  function syncMode(){
+    board.dataset.tool=tool;
+    for(const b of modes.querySelectorAll('button[data-tool]'))b.setAttribute('aria-pressed',b.dataset.tool===tool);
+    $('vbPinStyles').hidden=tool!=='pin';
+    $('vbView').disabled=!items.length;
+    tip.textContent=!items.length?'Add your first card to start.':locked(selected)&&canArrange()?
+      'Pinned in place. Choose Unpin to move or resize.':tips[tool];
+    $('vbHelp').textContent=!items.length?'':canArrange()?tips[tool]+' Double-click or use Edit to change a card.':tool==='pin'?'Pinned cards stay in place when you switch modes.':'Switch to Move to arrange your cards.';
+    $('vbPinOne').textContent=locked(selected)?'Unpin':'Pin card';
+    $('vbPinOne').disabled=!selected;
+    for(const id of ['vbBack','vbFront'])$(id).disabled=!selected||locked(selected);
+    $('vbUndo').disabled=!undo.length||tool==='pan';
+    const count=Object.values(layout).filter(b=>b.pin).length;
+    $('vbInfo').textContent=items.length?items.length+(items.length===1?' card':' cards')+(count?' · '+count+' pinned':'')+' · all months':'One board for all months';
+  }
+  function decorate(id){
+    const card=node(id),pin=layout[id]?.pin;
+    if(!card)return;
+    const face=card.querySelector('.vb-face');
+    let mark=card.querySelector('.vb-pin');
+    if(pin){
+      card.dataset.pin=pin;
+      if(!mark){
+        mark=document.createElement('i');mark.className='vb-pin';
+        mark.setAttribute('aria-hidden','true');card.append(mark);
+      }
+    }else{delete card.dataset.pin;mark?.remove()}
+    const action=tool==='pin'?(pin?'Unpin':'Pin'):pin?'Pinned':'Select';
+    face.setAttribute('aria-label',action+' '+face.dataset.caption);
+    face.title=tool==='pin'?(pin?'Unpin this card':'Pin this card'):pin?'Pinned • Double-click to edit':
+      tool==='pan'?'Drag to pan':'Drag to move • Double-click to edit • Shift + arrows to resize';
+    face.tabIndex=tool==='pan'?-1:0;
+    const option=$('vbList').querySelector('option[value="'+id+'"]');
+    if(option){
+      option.dataset.original??=option.text;
+      option.text=(pin?'Pinned · ':'')+option.dataset.original;
+    }
+  }
+  function togglePin(id){
+    if(!layout[id]||gesture||busy||show.open||tool==='pan')return;
+    const old={...layout[id]};
+    if(old.pin)delete layout[id].pin;
+    else layout[id].pin=pinColor;
+    remember(id,old);decorate(id);select(id);
+  }
+  for(const color of ['red','blue','green','gold']){
+    const b=document.createElement('button'),mark=document.createElement('i');
+    b.dataset.pin=color;b.title=color[0].toUpperCase()+color.slice(1)+' pin';
+    b.setAttribute('aria-label',b.title);
+    b.setAttribute('aria-pressed',color===pinColor);
+    mark.className='vb-pin';b.append(mark);$('vbPinStyles').append(b);
+    b.onclick=()=>{
+      pinColor=color;
+      for(const el of $('vbPinStyles').children)el.setAttribute('aria-pressed',el===b);
+    };
+  }
+  $('vbPinOne').onclick=()=>togglePin(selected);
+  function setTool(next){
+    if(show.open)return;
+    if(gesture)finish({pointerId:gesture.pointer},true);
+    pan=null;
+    tool=next;
+    for(const card of cards.children)decorate(+card.dataset.id);
+    select(tool==='pan'?0:selected);measure();
+    if(tool!=='pan')viewport.scrollTop=0;
+  }
+  modes.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+  viewport.addEventListener('pointerdown',e=>{
+    if(tool!=='pan'||!items.length||pan||show.open||e.button!==0||!e.isPrimary)return;
+    e.preventDefault();
+    const scale=viewport.clientWidth/viewport.getBoundingClientRect().width;
+    pan={pointer:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,scale};
+    viewport.setPointerCapture(e.pointerId);
+  });
+  viewport.addEventListener('pointermove',e=>{
+    if(pan?.pointer!==e.pointerId)return;
+    viewport.scrollLeft=pan.left+(pan.x-e.clientX)*pan.scale;
+    viewport.scrollTop=pan.top+(pan.y-e.clientY)*pan.scale;
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture']){
+    viewport.addEventListener(event,e=>{if(pan?.pointer===e.pointerId)pan=null});
+  }
+  function sizeView(){
+    const scale=Math.min(show.clientWidth/W,(show.clientHeight-$('vbShowBar').offsetHeight)/height());
+    desk.style.zoom=showFit?Math.max(.01,scale):Math.max(1,show.clientWidth/W);
+    $('vbViewScale').textContent=showFit?'Actual size':'Fit board';
+  }
+  $('vbView').onclick=()=>{
+    if(!items.length||busy||gesture)return;
+    pan=null;showFit=true;
+    scrollBefore=[viewport.scrollLeft,viewport.scrollTop];
+    desk.inert=true;show.append(viewport);show.showModal();sizeView();
+    viewport.scrollTo(0,0);
+  };
+  $('vbViewScale').onclick=()=>{showFit=!showFit;sizeView()};
+  $('vbExit').onclick=()=>show.close();
+  show.onclose=()=>{
+    desk.inert=false;
+    board.insertBefore(viewport,board.querySelector('.vb-foot'));
+    measure();viewport.scrollTo(...scrollBefore);
+  };
+  window.addEventListener('hashchange',()=>{if(show.open)show.close()});
+
   // Adapted from the Studio of John wallpaper renderer. No remote assets required.
 function surface(w,h){
   const canvas=document.createElement('canvas');
@@ -2079,8 +2261,7 @@ c.putImageData(data,0,0);return c.canvas}
     urls.clear();
     cards.replaceChildren();
     $('vbStart').hidden=items.length>0;
-    $('vbInfo').textContent=(items.length?items.length+(items.length===1?' card · ':' cards · '):'One board for ')+'all months';
-    $('vbHelp').textContent=items.length?'Drag to move. Pull a corner to resize. Double-click or use Edit to change a card.':'';
+
     $('vbStrip').hidden=!items.length;
     $('vbList').length=1;
 
@@ -2093,7 +2274,7 @@ c.putImageData(data,0,0);return c.canvas}
       face.dataset.kind=item.kind;
       face.draggable=false;
       face.setAttribute('aria-keyshortcuts','Enter ArrowLeft ArrowRight ArrowUp ArrowDown');
-      face.setAttribute('aria-label','Select '+labels[item.kind]+' '+(index+1)+(item.text?' — '+item.text.slice(0,120):''));
+      face.dataset.caption=labels[item.kind]+' '+(index+1)+(item.text?' — '+item.text.slice(0,120):'');
       if(item.kind==='image'){
         const img=document.createElement('img');
         const url=URL.createObjectURL(item.blob);
@@ -2125,12 +2306,15 @@ c.putImageData(data,0,0);return c.canvas}
         card.append(handle);
       }
       cards.append(card);
-      face.title='Drag to move • Double-click to edit • Shift + arrows to resize';
-      face.onclick=()=>select(id);
-      face.ondblclick=()=>edit(item);
-      face.onfocus=()=>select(id);
+      face.onclick=()=>{
+        if(tool==='pin')togglePin(id);
+        else if(canArrange())select(id);
+      };
+      face.ondblclick=()=>{if(canArrange())edit(item)};
+      face.onfocus=()=>{if(tool!=='pan')select(id)};
       face.onkeydown=e=>keyMove(e,item);
       if(!layout[id])layout[id]=spot(item);
+      decorate(id);
       place(id);
     });
     for(const id of Object.keys(layout))if(!items.some(it=>it.id===+id))delete layout[id];
@@ -2173,13 +2357,14 @@ c.putImageData(data,0,0);return c.canvas}
     selected=node(id)?id:0;
     node(selected)?.classList.add('active');
     $('vbList').value=selected||'';
-    for(const action of ['vbChange','vbBack','vbFront'])$(action).disabled=!selected;
-    $('vbUndo').disabled=!undo.length;
+    $('vbChange').disabled=!selected;
+    syncMode();
   }
   function height(){
     return Math.max(baseHeight,extraHeight,...boxes().map(b=>b.y+b.h+30));
   }
   function measure(){
+    if(show.open){sizeView();return}
     if(board.hidden||!viewport.clientWidth)return;
     if(!items.length){
       fit=false;$('vbFit').textContent='Fit board';$('vbFit').setAttribute('aria-pressed','false');
@@ -2188,7 +2373,7 @@ c.putImageData(data,0,0);return c.canvas}
     // Keep notebook zoom independent of the board's own fit setting.
     const available=viewport.getBoundingClientRect().width;
     const scale=available/viewport.clientWidth;
-    const zoom=fit?Math.min(viewport.clientWidth/W,(innerHeight*.78)/(height()*scale)):Math.max(.78,available/W);
+    const zoom=tool==='pan'?Math.max(1,available/W*1.4):fit?Math.min(viewport.clientWidth/W,(innerHeight*.78)/(height()*scale)):Math.max(.78,available/W);
     desk.style.marginInline='auto';desk.style.width=W+'px';desk.style.height=height()+'px';desk.style.zoom=zoom;
     desk.style.setProperty('--hit',Math.min(78,36/zoom)+'px');
   }
@@ -2213,7 +2398,7 @@ c.putImageData(data,0,0);return c.canvas}
     $('vbUndo').disabled=false;saveLayout();
   }
   function stack(front){
-    if(!selected)return;
+    if(!selected||locked(selected))return;
     const b=layout[selected],old={...b};
     b.z=front?highest()+1:Math.min(...boxes().map(r=>r.z))-1;
     place(selected);remember(selected,old);
@@ -2224,12 +2409,17 @@ c.putImageData(data,0,0);return c.canvas}
     while(undo.length){
       const {id,old}=undo.pop();
       if(!layout[id])continue;
-      layout[id]=old;place(id);measure();select(id);saveLayout();
+      layout[id]=old;place(id);decorate(id);measure();select(id);saveLayout();
       node(id).scrollIntoView({block:'nearest',inline:'nearest'});break;
     }
     $('vbUndo').disabled=!undo.length;
   };
   function change(b,corner,dx,dy){
+    if(tool==='grid'){
+      const snap=v=>Math.round(v/24)*24;
+      const x=b.x+(corner.includes('e')?b.w:0),y=b.y+(corner.includes('s')?b.h:0);
+      dx=snap(x+dx)-x;dy=snap(y+dy)-y;
+    }
     if(!corner)return {...b,x:clamp(b.x+dx,pad,W-b.w-pad),y:clamp(b.y+dy,pad,limit-b.h-pad)};
     const west=corner.includes('w'),north=corner.includes('n');
     const w=clamp(b.w+(west?-dx:dx),100,(west?b.x+b.w:W-b.x)-pad);
@@ -2237,11 +2427,13 @@ c.putImageData(data,0,0);return c.canvas}
     return {...b,x:west?b.x+b.w-w:b.x,y:north?b.y+b.h-h:b.y,w,h};
   }
   function keyMove(e,item){
+    if(!canArrange())return;
     if(e.key==='Enter'){e.preventDefault();edit(item);return}
+    if(locked(item.id))return;
     const dir={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
     if(!dir)return;
     e.preventDefault();
-    const step=e.altKey?1:10,id=item.id,old=layout[id];
+    const step=tool==='grid'?24:e.altKey?1:10,id=item.id,old=layout[id];
     layout[id]=change(old,e.shiftKey?'se':'',dir[0]*step,dir[1]*step);
     place(id);measure();remember(id,old);node(id).scrollIntoView({block:'nearest',inline:'nearest'});
   }
@@ -2255,7 +2447,7 @@ c.putImageData(data,0,0);return c.canvas}
     const frameRect=viewport.getBoundingClientRect();
     const edge=(v,min,max)=>v<min+25?-10:v>max-25?10:0;
     const sx=edge(g.x,frameRect.left,frameRect.right);
-    const sy=edge(g.y,0,innerHeight);
+    const sy=g.y<12?-5:g.y>innerHeight-12?5:0;
     if(sx)viewport.scrollLeft+=sx;
     if(sy)window.scrollBy(0,sy);
     const p=coords(g.x,g.y);
@@ -2266,11 +2458,13 @@ c.putImageData(data,0,0);return c.canvas}
     if(sx||sy)frame=requestAnimationFrame(drag);
   }
   cards.onpointerdown=e=>{
+    if(!canArrange())return;
     const card=e.target.closest('.vb-card');
     if(!card){if(!gesture)select(0);return}
     if(gesture||busy||e.button!==0||!e.isPrimary)return;
     const id=+card.dataset.id;
     select(id);
+    if(locked(id))return;
     gesture={id,pointer:e.pointerId,corner:e.target.closest('.vb-handle')?.dataset.corner||'',
       old:{...layout[id]},start:coords(e.clientX,e.clientY),x:e.clientX,y:e.clientY};
     e.target.setPointerCapture(e.pointerId);
@@ -2298,6 +2492,7 @@ c.putImageData(data,0,0);return c.canvas}
     if(e.key==='Escape'){
       if(gesture)finish({pointerId:gesture.pointer},true);
       else if(!picker.hidden)togglePicker();
+      else if(tool!=='move')setTool('move');
       else select(0);
     }
   });
@@ -2408,7 +2603,7 @@ c.putImageData(data,0,0);return c.canvas}
   });
   $('vbFiles').onchange=e=>{upload([...e.target.files]);e.target.value=''};
   document.addEventListener('paste',e=>{
-    if(board.hidden||editor.open||e.target.matches('input,textarea')||!e.clipboardData?.files.length)return;
+    if(board.hidden||show.open||editor.open||e.target.matches('input,textarea')||!e.clipboardData?.files.length)return;
     e.preventDefault();upload([...e.clipboardData.files]);
   });
   board.ondragover=e=>{
@@ -2421,7 +2616,7 @@ c.putImageData(data,0,0);return c.canvas}
     if(e.dataTransfer.files.length)upload([...e.dataTransfer.files]);
   };
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&!board.hidden&&!editor.open&&!busy&&!gesture)open();
+    if(!document.hidden&&!board.hidden&&!editor.open&&!show.open&&!busy&&!gesture&&!pan)open();
   });
   async function boardPhotos(){
     return (await run('readonly',s=>s.getAll())).filter(item=>item.kind==='image'&&item.blob);
