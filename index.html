@@ -326,6 +326,63 @@ td.h2 .cell{color:var(--ink)!important}
   #pl .scheduleItem{grid-area:2/2/3/3;justify-self:start}
   #pl .row [data-rp]{grid-area:1/3/2/4}
 }
+/* Weekly spread on the facing page of the monthly plan */
+#weekSpread{container-type:inline-size;--rule:color-mix(in srgb,var(--ink) 22%,var(--paper));padding-bottom:12px}
+.spreadHead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#weekSpread .spreadHead{margin:10px 0 4px}
+#weekSpread h2,#captureBox h2{margin:0}
+#spreadRange{font:600 25px/1.2 Caveat,cursive;color:var(--pen)}
+#spreadCount{font-size:15px;color:var(--soft)}
+#spreadFocus{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px dashed var(--ink);padding:7px 0;font:inherit;color:inherit}
+#spreadDays{margin:10px 0;border:1px solid var(--ink);border-radius:6px;background:var(--paper);overflow:clip}
+.spreadDay{display:grid;grid-template-columns:68px minmax(0,1fr) 36px;align-items:center;gap:9px;padding:6px 8px;min-height:65px}
+.spreadDay+.spreadDay{border-top:1px solid var(--rule)}
+.spreadDay.picked{background:color-mix(in srgb,var(--teal) 10%,var(--paper))}
+.spreadDay button{background:transparent;color:inherit;border:0;padding:0;overflow-wrap:anywhere}
+.spreadDay .openDate{display:grid;justify-items:start;border-radius:0;border-right:1px solid var(--rule);font-size:14px}
+.openDate b{font:600 23px/1.1 Caveat,cursive}
+.openDate[aria-current=date] b{background:var(--today);padding:0 4px}
+.spreadDay .plusDate{border:1px dashed var(--soft);font-size:21px;min-height:34px}
+.spreadDay button:hover{background:var(--today)}
+.spreadDay .agendaItem{border:0}
+.spreadDay .agendaItem+.agendaItem{border-top:1px dashed var(--rule)}
+.spreadDay input[type=checkbox]{width:19px;height:19px;accent-color:var(--teal);flex:none}
+.spreadDay .agendaItem button{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:center;text-align:left;min-width:0}
+.spreadDay .agendaItem small{min-width:95px;font-size:14px}
+.spreadDay .vacant{color:var(--soft);font-size:15px;text-align:left;min-height:32px}
+#weekSpread .wtools button{margin:0;padding:5px 10px;font-size:16px}
+#captureBox{background:var(--paper);color:var(--ink);font:17px/1.4 "Patrick Hand",sans-serif;width:min(92vw,480px);border:2px solid var(--ink);border-radius:10px;padding:18px}
+#captureBox::backdrop{background:#13182b70}
+#captureDates,#captureError{color:var(--pen);margin:8px 0}
+#thoughts{display:block;margin:12px 0;background:repeating-linear-gradient(transparent 0 29px,var(--grid) 29px 30px);line-height:30px;padding-block:0}
+#wideWeek{display:none}
+#timePan{overflow-x:auto;max-width:100%;scrollbar-width:thin}
+#timePan .hours,#dayStrip small{position:sticky;left:0;z-index:3;background:var(--paper)}
+#dayStrip small{align-self:stretch;display:grid;align-items:center}
+@container(max-width:730px){
+  #wideWeek{display:block}
+  #timeView:not(.wide) #dayStrip small{display:none}
+  #timeView.wide #dayStrip,#timeView.wide #timeGrid{display:grid;min-width:825px;grid-template-columns:48px repeat(7,minmax(0,1fr))}
+  #timeView.wide .dayColumn{display:block}
+  #timeView.wide #dayStrip button{font-size:14px}
+}
+@container(max-width:260px){
+  .spreadDay{grid-template-columns:1fr 32px;gap:4px}
+  .spreadDay .openDate{grid-area:1/1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;border:0}
+  .spreadDay .plusDate{grid-area:1/2}
+  .spreadEntries{grid-column:1/-1}
+  #weekSpread .wtools{flex-wrap:wrap;gap:4px}
+}
+/* Both axes use one scroller so the dates and hours stay in view together. */
+#timeView.wide #timePan{max-height:clamp(396px,62vh,670px);overflow:auto;scrollbar-width:thin}
+#timeView.wide #dayStrip{position:sticky;top:0;z-index:5;border-bottom:1px solid var(--ink)}
+#timeView.wide #timeGrid{overflow:visible;max-height:none}
+#jumpSpread{display:none}
+@container(max-width:1100px){
+  #jumpSpread{display:block;margin:10px 0;color:var(--pen);background:var(--paper)}
+}
+#weekSpread{scroll-margin-top:12px}
+#pl{margin-top:8px}
 </style>
 </head>
 <body>
@@ -418,6 +475,7 @@ td.h2 .cell{color:var(--ink)!important}
     <input id="quickText" aria-label="Quick schedule" placeholder="Team call Thu 11am for 45 min" required maxlength="320">
     <button class="solid">Schedule</button>
     <button type="button" id="newEvent">+ Add event</button>
+    <button type="button" data-capture>Clear your head</button>
   </form>
   <div class="examples"><span>Try</span><button>Gym every Mon Wed Fri 7am</button><button>Study Tue 4pm for 1h</button></div>
   <div id="weekMessage" role="status"></div>
@@ -425,13 +483,14 @@ td.h2 .cell{color:var(--ink)!important}
     <div class="calendar">
       <div class="weekViews">
         <button data-view="grid" aria-pressed="true">Timetable</button>
+        <button data-view="wide" id="wideWeek" aria-pressed="false">Full week</button>
         <button data-view="list" aria-pressed="false">Week list</button>
         <div class="weekProgress"><span id="weekCount"></span><div class="bar"><i id="weekFill"></i></div></div>
       </div>
       <div id="weekList" hidden></div>
       <div id="timeView">
-      <div id="dayStrip" aria-label="Select a day"></div>
-      <div id="timeGrid" tabindex="0" role="region" aria-label="Weekly schedule, scroll for more hours"></div>
+      <div id="timePan"><div id="dayStrip" aria-label="Select a day"></div>
+      <div id="timeGrid" tabindex="0" role="region" aria-label="Weekly schedule, scroll for more hours"></div></div>
       <small class="guide">Select a date to see its list. Tap an hour to plan it.</small>
       </div>
     </div>
@@ -459,20 +518,48 @@ td.h2 .cell{color:var(--ink)!important}
 <div class="book" id="book4" hidden>
 <section class="page" id="planl" aria-label="Month plan page">
 <h2 style="--c:var(--green)">Plan for the month</h2>
+<button id="jumpSpread">Go to weekly plan ↓</button>
 <label class="wkb"><span>Main focus</span><textarea id="pf" placeholder="What matters most this month?" aria-label="Main focus of the month"></textarea></label>
 <h2 style="--c:var(--green)">Plan checklist</h2>
 <div class="stat" id="pprog"></div>
 <div id="pl"></div><button type="button" id="addp">+ Add plan item</button>
+<h2 style="--c:var(--tab)">Weekly notes</h2>
+<div id="wk"></div>
 </section>
 <section class="page" id="planr" aria-label="Weekly plan page">
-<h2 style="--c:var(--blue)">Week by week</h2>
-<button id="openWeek" data-week-start="">Open weekly calendar ↗</button>
-<div id="wk"></div>
+<div id="weekSpread">
+  <div class="spreadHead">
+    <h2 style="--c:var(--blue)">Weekly plan</h2>
+    <div class="wtools">
+      <button id="spreadBack" aria-label="Previous planning week">‹</button>
+      <button id="spreadToday">This week</button>
+      <button id="spreadNext" aria-label="Next planning week">›</button>
+    </div>
+  </div>
+  <div class="spreadHead"><strong id="spreadRange"></strong><span id="spreadCount"></span></div>
+  <input id="spreadFocus" maxlength="220" placeholder="What’s your focus this week?" aria-label="Focus for the displayed week">
+  <div id="spreadDays"></div>
+  <div class="wtools">
+    <button id="openWeek" class="solid" data-week-start="">Open timetable</button>
+    <button data-capture>Clear your head</button>
+  </div>
+</div>
+<div id="spreadMessage" role="status"></div>
 <h2 style="--c:var(--blue)">Notes for next month</h2>
 <textarea id="pn" placeholder="Carry-overs, ideas, things to change" aria-label="Notes for next month"></textarea>
 </section>
 </div></div>
 </main>
+<dialog id="captureBox" aria-labelledby="captureHeading">
+  <form id="captureForm">
+    <div class="spreadHead"><h2 id="captureHeading">Clear your head</h2><button type="button" id="closeCapture" aria-label="Close batch planner">×</button></div>
+    <p id="captureDates"></p>
+    <label for="thoughts">Write one plan per line. Tasks without a date or time go to your monthly checklist.</label>
+    <textarea id="thoughts" rows="6" required placeholder="Dentist Tue 4pm&#10;Gym every Mon Wed Fri 7am&#10;Buy flowers"></textarea>
+    <p id="captureError" role="alert"></p>
+    <button class="solid">Sort it</button>
+  </form>
+</dialog>
 <dialog id="eventDialog" aria-labelledby="eventHeading">
 <form id="eventForm">
   <div class="weekbar"><h2 id="eventHeading"></h2><button type="button" id="closeEvent" aria-label="Close editor">×</button></div>
@@ -555,7 +642,7 @@ $("gl").innerHTML=m.goals.length?m.goals.map((g,i)=>`<div class="row"><input typ
 const n=m.goals.length,d=m.goals.filter(g=>g.done).length;$("gprog").innerHTML=`<span>${d} / ${n}</span><small>goals done</small><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div>`}
 $("book2").addEventListener("input",e=>{const t=e.target,m=M();if(t.dataset.b!=null)m.best[+t.dataset.b][t.dataset.f]=t.value;else if(t.dataset.g!=null){m.goals[+t.dataset.g][t.dataset.f]=t.dataset.f=="done"?t.checked:t.value;if(t.dataset.f=="done"){save();moments();return}}else return;save()});
 $("book2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=M(),id=b.id;if(id=="addbm")m.best.push({day:"",t:""});else if(id=="addg")m.goals.push({t:"",done:false});else if(b.dataset.rb!=null)m.best.splice(+b.dataset.rb,1);else if(b.dataset.rg!=null)m.goals.splice(+b.dataset.rg,1);else return;save();moments();if(id=="addbm")focusLast("#bm textarea");if(id=="addg")focusLast("#gl input[type=text]")});
-document.querySelectorAll("#spreads button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#spreads button").forEach(x=>x.setAttribute("aria-selected",x==b));["book","book2","book3","book4","weekly"].forEach(id=>$(id).hidden=id!=b.dataset.s);if(b.dataset.s==="weekly")weekPlanner.open()});
+document.querySelectorAll("#spreads button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#spreads button").forEach(x=>x.setAttribute("aria-selected",x==b));["book","book2","book3","book4","weekly"].forEach(id=>$(id).hidden=id!=b.dataset.s);if(b.dataset.s==="weekly"||b.dataset.s==="book4")weekPlanner.open()});
 const STYLES=[{id:"notebook",name:"Notebook grid",desc:"The A5 grid notebook spread: memories and summary on the left, trackers on the right."},{id:"ink",name:"Ink log",desc:"Hand-marked ✕ / · boxes with rotated headers, mood faces and a hand-drawn sleep line."},{id:"hybrid",name:"Hybrid",desc:"Notebook grid with coloured blocks plus ink marks (✕ / ·), mood faces and the sleep line graph."}];
 function settings(){const c=db.settings;$("styles").innerHTML=STYLES.map(x=>`<button type="button" class="sty" data-st="${x.id}" aria-pressed="${c.style==x.id}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></button>`).join("")+`<div class="sty new" style="border:1.5px dashed var(--ink)"><b>More styles</b><small>Coming soon. New layouts will be added here.</small></div>`;
 document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-selected",b.dataset.th==c.theme));
@@ -633,15 +720,16 @@ const weekPlanner=(()=>{
   }
   function syncMonth(){
     if(sel.slice(0,7)!==mk())sel=today().slice(0,7)===mk()?today():mk()+'-01';
-    if(active())draw();
+    draw();
   }
   function open(){
     syncMonth();
   }
   function draw(minute){
-    if(!active())return;
+    if(!active())return spread();
     const start=mon(sel),end=add(start,6),dates=all.map(i=>add(start,i));
-    const grid=$('timeGrid'),old=grid.scrollTop,weekChanged=grid.dataset.week!==start;
+    const grid=$('timeGrid'),scroll=$('timeView').classList.contains('wide')?$('timePan'):grid;
+    const old=scroll.scrollTop,weekChanged=grid.dataset.week!==start;
     const list=dates.flatMap(s=>events(s).map(e=>checked(e,s)));
     $('weekRange').textContent=md(start)+' – '+(start.slice(0,7)===end.slice(0,7)?date(end).getDate():md(end));
     $('weekFocus').value=state().focus[start]||'';
@@ -657,7 +745,12 @@ const weekPlanner=(()=>{
     grid.dataset.week=start;
     updateClock();
     const h=grid.querySelector('.slot').offsetHeight;
-    grid.scrollTop=minute!=null?Math.max(0,(minute/60-1.25)*h):weekChanged?6*h:old;
+    scroll.scrollTop=minute!=null?Math.max(0,(minute/60-1.25)*h):weekChanged?6*h:old;
+    if($('timeView').classList.contains('wide')){
+      const pan=$('timePan'),column=grid.querySelector('.selected');
+      const x=column.offsetLeft-grid.querySelector('.dayColumn').offsetLeft;
+      if(weekChanged||minute!=null)pan.scrollLeft=x-(pan.clientWidth-column.offsetWidth-48)/2;
+    }
     if(!$('weekList').hidden)listWeek(dates);
     dayPage();
   }
@@ -723,6 +816,7 @@ const weekPlanner=(()=>{
   }
   for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
     const list=b.dataset.view==='list';
+    $('timeView').classList.toggle('wide',b.dataset.view==='wide');
     $('weekList').hidden=!list;$('timeView').hidden=list;
     for(const x of document.querySelectorAll('[data-view]'))x.setAttribute('aria-pressed',x===b);
     if(list)listWeek(all.map(i=>add(mon(sel),i)));
@@ -758,7 +852,7 @@ const weekPlanner=(()=>{
   }
   function updateLinked(item){
     const e=linked(item);
-    if(e){e.title=item.t.trim()||'Monthly task';e.done=item.done?[e.start]:[]}
+    if(e){e.title=item.t.trim()||'Monthly task';e.done=item.done?[e.start]:[];spread()}
   }
   function updateMonthly(e){
     const item=sourceItem(e);
@@ -822,10 +916,11 @@ const weekPlanner=(()=>{
     const b=e.target.closest('[data-week-start]');if(!b)return;
     document.querySelector('[data-s=weekly]').click();
     if(b.dataset.weekStart)choose(mk()+'-'+pad(+b.dataset.weekStart));
+    document.querySelector('[data-view=grid]').click();
     $('spreads').scrollIntoView();
   });
 // Adapted from the Week quick-entry parser in Planner of John.
-function parseLine(raw){
+function parseLine(raw,sort=false){
  let text=raw.trim(),s=sel,time=null,dur=30,repeat=[],dated=false;
  const take=(rx,fn)=>{let m=text.match(rx);if(m){fn(m);text=text.replace(rx,' ').trim()}};
  take(/\b(?:for\s+)?(\d+(?:\.\d+)?)\s*(mins?|minutes?|hours?|hrs?|h)\b/i,m=>dur=Math.min(1440,Math.max(1,Math.round(+m[1]*(m[2][0].toLowerCase()==='h'?60:1)))));
@@ -847,14 +942,83 @@ function parseLine(raw){
  if(repeat.length&&!dated)s=mon(sel);
  text=text.replace(/\s+/g,' ').replace(/^[, ]+|[, ]+$/g,'').trim();
  if(!text)throw Error('Include a title with each time or date.');
+ if(sort&&!dated&&time===null&&!repeat.length)return {list:true,title:raw.trim()};
  return ev(text,s,time,dur,repeat)
 }
 
+  // The month and week tabs share a selected date, focus and event records.
+  function spread(){
+    if($('book4').hidden)return;
+    $('spreadMessage').textContent='';
+    const start=mon(sel),end=add(start,6);
+    $('spreadRange').textContent=md(start)+' – '+md(end);
+    $('spreadFocus').value=state().focus[start]||'';
+    let count=0,done=0;
+    $('spreadDays').innerHTML=all.map(i=>{
+      const s=add(start,i),list=events(s);
+      count+=list.length;done+=list.filter(e=>checked(e,s)).length;
+      return '<div class="spreadDay '+(sel===s?'picked':'')+'">'+
+        '<button class="openDate" data-open="'+s+'" aria-label="Open '+dayTitle(s)+'" '+(s===today()?'aria-current="date"':'')+'>'+weekdays[i]+'<b>'+md(s)+'</b></button>'+
+        '<div class="spreadEntries">'+(list.length?list.map(e=>agendaRow(e,s)).join(''):'<button class="vacant" data-new="'+s+'">Add a plan</button>')+'</div>'+
+        '<button class="plusDate" data-new="'+s+'" aria-label="Add plan on '+dayTitle(s)+'">+</button></div>';
+    }).join('');
+    $('spreadCount').textContent=count?done+' of '+count+' plans done':'No plans yet';
+  }
+  $('jumpSpread').onclick=()=>$('weekSpread').scrollIntoView();
+  $('spreadFocus').oninput=e=>{state().focus[mon(sel)]=e.target.value;save()};
+  $('spreadDays').oninput=e=>{
+    const d=e.target.dataset;
+    if(d.done!=null)toggle(state().events[+d.done],d.date);
+  };
+  $('weekSpread').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const d=b.dataset;
+    if(d.new)editor(null,d.new);
+    else if(d.event!=null)editor(state().events[+d.event],d.date);
+    else if(d.open){
+      choose(d.open);
+      document.querySelector('[data-s=weekly]').click();
+      $('spreads').scrollIntoView();
+    }else if(b.id==='spreadToday')choose(today());
+    else if(b.id==='spreadBack'||b.id==='spreadNext')choose(add(sel,b.id==='spreadNext'?7:-7));
+  };
+  // Reuse the quick scheduler. Validate every line before saving the batch.
+  const capture=$('captureBox');
+  for(const btn of document.querySelectorAll('[data-capture]'))btn.onclick=()=>{
+    $('captureDates').textContent=md(mon(sel))+' – '+md(add(mon(sel),6))+' · '+ym.toLocaleDateString('en',{month:'long',year:'numeric'});
+    $('captureError').textContent='';
+    capture.showModal();$('thoughts').focus();
+  };
+  $('closeCapture').onclick=()=>capture.close();
+  $('captureForm').onsubmit=e=>{
+    e.preventDefault();
+    const tasks=[],plans=[],lines=$('thoughts').value.split(/\r?\n/);
+    for(const [i,line] of lines.entries()){
+      if(!line.trim())continue;
+      try{
+        const planItem=parseLine(line,true);
+        if(planItem.list)tasks.push({t:planItem.title,done:false});
+        else plans.push(planItem);
+      }catch(error){$('captureError').textContent='Line '+(i+1)+' — '+error.message;return}
+    }
+    if(!tasks.length&&!plans.length){$('captureError').textContent='Write at least one plan.';return}
+    const monthName=ym.toLocaleDateString('en',{month:'long'});
+    for(const task of tasks)M().plan.items.push(task);
+    for(const item of plans)state().events.push(item);
+    save();plan();capture.close();$('thoughts').value='';
+    if(plans.length){
+      const first=plans[0];
+      const s=first.repeat.length?all.map(i=>add(first.start,i)).find(s=>first.repeat.includes(dow(s))):first.start;
+      choose(s,first.time??420);
+    }else if(active())draw();
+    const msg=[plans.length?plans.length+' scheduled':'',tasks.length?tasks.length+' added to the '+monthName+' checklist':''].filter(Boolean).join(' · ');
+    $(active()?'weekMessage':'spreadMessage').textContent=msg;
+  };
   function commit(e){
     const first=e.repeat.length?Array.from({length:7},(_,i)=>add(e.start,i)).find(s=>e.repeat.includes(dow(s))):e.start;
     const show=occurrence&&events(occurrence).includes(e)?occurrence:first;
     save();choose(show,e.time??420);
-    $('weekMessage').textContent='Saved '+e.title+' · '+(e.repeat.length?e.repeat.map(i=>weekdays[i]).join(', '):md(show))+' · '+hm(e.time);
+    $(active()?'weekMessage':'spreadMessage').textContent='Saved '+e.title+' · '+(e.repeat.length?e.repeat.map(i=>weekdays[i]).join(', '):md(show))+' · '+hm(e.time);
   }
   $('quickWeek').onsubmit=e=>{
     e.preventDefault();
@@ -966,6 +1130,7 @@ document.addEventListener("fullscreenchange",()=>{
 });
 setTheme(db.settings.theme,true);render();initCloud();
 function openLinkedWeek(){
+  if(location.hash==='#month')document.querySelector('[data-s=book4]').click();
   if(location.hash==='#week')document.querySelector('[data-s=weekly]').click();
 }
 openLinkedWeek();
