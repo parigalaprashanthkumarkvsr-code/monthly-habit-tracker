@@ -275,7 +275,7 @@ td.h2 .cell{color:var(--ink)!important}
   .wtools{gap:4px}
   #timeGrid{grid-template-columns:37px minmax(0,1fr)}
 }
-@media(max-width:720px){#spreads button:last-child{grid-column:1/-1}}
+
 #repeatDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:15px}
 @media(max-width:355px){#repeatDays{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* The weekly agenda and daily log share the notebook's ink and paper. */
@@ -383,6 +383,98 @@ td.h2 .cell{color:var(--ink)!important}
 }
 #weekSpread{scroll-margin-top:12px}
 #pl{margin-top:8px}
+/* Vision Board */
+#vision{display:block;min-height:0;overflow:hidden;--c:var(--teal);--line:color-mix(in srgb,var(--ink) 28%,var(--paper));--dots:color-mix(in srgb,var(--ink) 16%,var(--paper));--pad:clamp(12px,2.2cqi,30px)}
+.vb-bar,.vb-foot,.vb-tools,#vbStyle{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.vb-bar,.vb-foot{padding:14px var(--pad);background:var(--paper)}
+#vision h2{font-size:32px;margin:0 0 4px}
+#vision h2:before{height:28px}
+#vbInfo,.vb-foot,#vbStart p{color:color-mix(in srgb,var(--ink) 76%,var(--paper))}
+.vb-foot{font-size:15px;padding-block:10px}
+.vb-foot span:last-child{margin-left:auto}
+.vb-tools{gap:7px;justify-content:flex-start}
+.vb-tools button,#vbClose{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;font-size:17px}
+.vb-tools svg,.vb-memo svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#vision button:not(.solid):not(.vb-face):hover,#vbEditor button:not(.solid):hover{box-shadow:0 2px 0 currentColor}
+.vb-tools button.solid:hover{box-shadow:0 3px 0 var(--teal)}
+#vbSurface{border-block:1px solid var(--line);background:radial-gradient(var(--dots) 1px,transparent 1.2px) center/18px 18px,var(--paper);min-height:400px;padding:var(--pad)}
+#vision.dropping #vbSurface{outline:3px dashed var(--teal);outline-offset:-6px;background-color:color-mix(in srgb,var(--teal) 10%,var(--paper))}
+#vbStart{display:grid;place-items:center;align-content:center;gap:40px;min-height:clamp(395px,51vh,580px);padding-block:30px}
+.vb-samples{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.8cqi,36px);width:100%}
+.vb-samples button,.vb-face{position:relative;color:#22303d;border:none;border-radius:2px;background:#fffdf8;box-shadow:0 2px 3px #17161221,0 8px 16px #17161219;transition:transform .18s ease}
+.vb-samples button{width:min(25cqi,220px);padding:1em .5em;font:600 clamp(17px,3cqi,30px)/1.15 Caveat,Georgia,serif;display:grid;justify-items:center;align-content:center;gap:10px;aspect-ratio:1}
+.vb-samples .vb-photo{padding:.35em .35em .5em;transform:rotate(-6deg)}
+.vb-photo svg{width:100%;display:block}
+.vb-samples .vb-memo{background:repeating-linear-gradient(transparent 0 1.08em,#8b692327 1.08em 1.11em),#fff0ad;transform:translateY(-12%) rotate(3deg)}
+.vb-memo svg{width:1.6em;height:1.6em;stroke-width:2.5}
+.vb-samples .vb-idea{background:#e4dafa;transform:rotate(6deg)}
+.vb-idea span{font:4em/.44 Georgia,serif;margin-top:.32em;color:#634785}
+.vb-samples button:before,.vb-card:before{content:"";position:absolute;z-index:1;top:-10px;left:34%;width:32%;height:22px;background:#e2cfa8cc;transform:rotate(-6deg);pointer-events:none;clip-path:polygon(0 0,100% 0,98% 18%,100% 38%,98% 60%,100% 85%,99% 100%,0 100%,2% 73%,0 49%,2% 26%)}
+.vb-samples .vb-memo:before,.vb-card:nth-child(3n+2):before{transform:rotate(5deg);background:#95c9b9c9}
+.vb-samples .vb-idea:before,.vb-card:nth-child(3n):before{background:#e9b2a4ca}
+.vb-samples button:is(:hover,:focus-visible){transform:translateY(-8px) rotate(0);z-index:2}
+#vbStart p{font-size:19px;text-align:center;margin:0}
+#vbCards:not(:empty){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:32px 24px;align-items:start;padding-block:14px}
+.vb-card{position:relative;min-width:0}
+.vb-card.over{outline:3px dashed var(--teal);outline-offset:6px}
+.vb-face{display:flex;width:100%;flex-direction:column;align-items:stretch;justify-content:center;min-height:200px;background:var(--tint,#fffefa);padding:28px 18px 20px;font-size:21px;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.vb-face:hover{transform:translateY(-3px)}
+.vb-face img{width:100%;max-height:390px;object-fit:contain;display:block}
+.vb-face[data-kind=image]{padding:10px;min-height:0;text-align:center;font:600 23px/1.15 Caveat,Georgia,serif}
+.vb-face[data-kind=image] span{margin:10px 0 4px}
+.vb-face[data-kind=quote]{text-align:center;font-size:26px}
+.vb-face[data-kind=quote]:before{content:"“";font:76px/.45 Georgia,serif;opacity:.55;margin-top:12px}
+.vb-face small{margin-top:12px;font:16px/1.3 "Patrick Hand",sans-serif}
+.vb-face[data-font=hand]{font:600 26px/1.2 Caveat,Georgia,serif}
+.vb-face[data-font=serif]{font-family:Georgia,serif}
+.vb-face[data-font=plain]{font-family:system-ui,sans-serif;font-size:18px}
+.vb-face span{display:-webkit-box;-webkit-line-clamp:10;-webkit-box-orient:vertical;overflow:hidden}
+.vb-face[data-kind=image] span{-webkit-line-clamp:3}
+.vb-actions{display:flex;justify-content:center;gap:5px;margin-top:9px;flex-wrap:wrap}
+.vb-actions button{min-height:36px;min-width:36px;border-color:var(--line);padding:3px 8px}
+.vb-actions button:disabled{opacity:.4;cursor:default}
+#vbStatus:not(:empty),#vbError:not(:empty){background:var(--today);color:var(--ink);padding:8px 12px}
+#vbEditor{background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:9px;padding:18px;width:min(94vw,500px);max-height:90dvh}
+#vbEditor::backdrop{background:#14182780}
+#vbForm{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#vbHeading{margin:0}
+#vbPreview{width:100%;object-fit:contain;max-height:44dvh}
+#vbForm input:not([type=radio]),#vbFont{width:100%;display:block;min-width:0;font:inherit;padding:6px;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:4px}
+#vbText{display:block;margin-top:3px}
+#vbStyle{align-items:flex-end}
+#vbColors{border:none;padding:0;margin:0;min-width:0}
+#vbColors input{appearance:none;width:30px;height:30px;border:1px solid #31415455;border-radius:50%;background:var(--tint);margin:5px 7px 4px 3px;cursor:pointer}
+#vbColors input:checked{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+#vbDelete{color:color-mix(in srgb,#e03f3f 63%,var(--ink));border-color:currentColor}
+#vbCancel{margin-left:auto}
+@container(max-width:640px){
+  #vbStart{min-height:330px;gap:30px}
+  #vbCards:not(:empty){grid-template-columns:repeat(auto-fill,minmax(min(100%,195px),1fr))}
+  .vb-bar .vb-tools button{padding:5px 8px;font-size:16px;gap:4px}
+  .vb-bar .vb-tools{gap:5px}
+  .vb-samples button{padding:.6em .28em}
+  .vb-bar .vb-tools svg{display:none}
+  .vb-foot{justify-content:center;text-align:center}
+  .vb-foot span:last-child{margin:0}
+}
+@container(max-width:455px){
+  .vb-samples{flex-wrap:wrap;gap:18px}
+  .vb-samples button{width:38cqi;max-width:135px}
+  .vb-samples .vb-memo{transform:rotate(5deg)}
+  .vb-samples .vb-idea{transform:rotate(-2deg);width:60cqi;max-width:195px;aspect-ratio:auto;padding:1.2em .4em;display:flex;align-items:center}
+  .vb-idea span{font-size:2.5em}
+  .vb-bar .vb-tools button{flex:1 1 auto}
+  .vb-bar .vb-tools{width:100%}
+}
+@container(max-width:260px){
+  .vb-samples{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
+  .vb-samples button,.vb-samples .vb-idea{width:90%;overflow-wrap:anywhere}
+  .vb-idea span{display:none}
+  #vision h2{font-size:22px;overflow-wrap:anywhere}
+  .vb-face{padding-inline:7px}
+  #vision{overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){.vb-samples button,.vb-face{transition:none}}
 </style>
 </head>
 <body>
@@ -406,6 +498,7 @@ td.h2 .cell{color:var(--ink)!important}
 <button role="tab" aria-selected="false" data-s="book2">Best moments &amp; goals</button>
 <button role="tab" aria-selected="false" data-s="book4">Monthly plan</button>
 <button role="tab" aria-selected="false" data-s="weekly">Weekly plan</button>
+<button role="tab" aria-selected="false" data-s="vision" aria-controls="vision" id="visionTab">Vision Board</button>
 <button role="tab" aria-selected="false" data-s="book3">Settings</button>
 </div>
 <div class="stage" id="stage"><div class="book" id="book">
@@ -443,6 +536,52 @@ td.h2 .cell{color:var(--ink)!important}
 <div id="gl"></div><button type="button" id="addg">+ Add goal</button>
 </section>
 </div>
+<section class="book" id="vision" role="tabpanel" aria-labelledby="visionTab" hidden>
+  <div class="vb-bar">
+    <div>
+      <h2>Vision Board</h2>
+      <span id="vbInfo">One board for all months</span>
+    </div>
+    <div class="vb-tools">
+      <button data-vb="image" class="solid"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/></svg>Add images</button>
+      <button data-vb="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16v12l-6 6H4z M14 21v-6h6M8 8h8M8 12h5"/></svg>Add note</button>
+      <button data-vb="quote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13q0-6 6-7M4 13h6v6H4zM14 13q0-6 6-7M14 13h6v6h-6z"/></svg>Add quote</button>
+    </div>
+    <input id="vbFiles" type="file" accept="image/*" multiple hidden>
+  </div>
+  <div id="vbStatus" role="status"></div>
+  <div id="vbSurface">
+    <div id="vbStart">
+      <div class="vb-samples">
+        <button data-vb="image" class="vb-photo" aria-label="Choose photos">
+          <svg viewBox="0 0 240 185" aria-hidden="true">
+            <rect width="240" height="185" fill="#c7dfdf"/>
+            <circle cx="167" cy="55" r="29" fill="#fff0bd"/>
+            <path d="M0 98 64 47 123 102 165 81 240 128V185H0Z" fill="#87aba7"/>
+            <path d="m37 69 27-22 23 22-16-6-7 9-9-8z" fill="#fffdf1"/>
+            <path d="M0 89Q48 85 124 125L240 86V185H0Z" fill="#497e78"/>
+            <path d="M0 127H240V185H0Z" fill="#9acbc6"/>
+            <path d="M144 133h41m-29 7h20m-33 8h44m-31 9h16" stroke="#fff0bd" stroke-linecap="round" stroke-width="3"/>
+            <path d="M0 131q44 4 119 54H0zm23 12 14-36 14 36zm23 12 11-28 12 28zM240 133l-64 52h64z" fill="#265751"/>
+            <path d="M100 35q5-2 9 3 2-6 9-6m-28-9q5-1 7 2 2-4 6-5" fill="none" stroke="#265751" stroke-width="2"/>
+          </svg>
+          <span>Pin a photo</span>
+        </button>
+        <button data-vb="note" class="vb-memo">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 39l3-11L33 5q2-2 4 0l6 6q1 2-1 4L19 38 7 41zM28 11l9 9M10 28l9 10M21 41h20"/></svg>
+          Write a note
+        </button>
+        <button data-vb="quote" class="vb-idea"><span aria-hidden="true">“</span>Keep a quote</button>
+      </div>
+      <p>Drop photos here or choose a card to get started.</p>
+    </div>
+    <div id="vbCards" aria-label="Vision cards"></div>
+  </div>
+  <div class="vb-foot">
+    <span id="vbHelp"></span>
+    <span>Stored in this browser only</span>
+  </div>
+</section>
 <div class="book" id="book3" hidden>
 <section class="page" id="setl" aria-label="Style settings">
 <h2 style="--c:var(--tab)">Tracking style</h2>
@@ -457,7 +596,7 @@ td.h2 .cell{color:var(--ink)!important}
 <button type="button" id="signin" hidden>Sign in with Google</button>
 <button type="button" id="signout" hidden>Sign out</button>
 <button type="button" id="syncnow" hidden>Sync now</button>
-<p class="empty">Your data is always saved on this device first. Sign in with Google to also save it online, so it follows you to your other devices. If two devices have different changes, the most recent one wins.</p>
+<p class="empty">Your data is always saved on this device first. Sign in with Google to also save it online, so it follows you to your other devices. If two devices have different changes, the most recent one wins. Vision Board cards stay in this browser.</p>
 </section>
 </div>
 <div class="book" id="weekly" hidden>
@@ -550,6 +689,26 @@ td.h2 .cell{color:var(--ink)!important}
 </section>
 </div></div>
 </main>
+<dialog id="vbEditor" aria-labelledby="vbHeading">
+  <form id="vbForm">
+    <div class="spreadHead"><h2 id="vbHeading"></h2><button type="button" id="vbClose" aria-label="Close editor">×</button></div>
+    <img id="vbPreview" alt="Selected board photo" hidden>
+    <label><span id="vbLabel">Note</span>
+      <textarea id="vbText" rows="4" maxlength="3000"></textarea>
+    </label>
+    <label id="vbAuthorLabel">Author (optional)<input id="vbAuthor" maxlength="120"></label>
+    <div id="vbStyle">
+      <fieldset id="vbColors"><legend>Paper colour</legend></fieldset>
+      <label>Lettering<select id="vbFont"><option value="hand">Handwritten</option><option value="serif">Classic</option><option value="plain">Simple</option></select></label>
+    </div>
+    <div id="vbError" role="alert"></div>
+    <div class="vb-tools">
+      <button type="button" id="vbDelete">Delete</button>
+      <button type="button" id="vbCancel">Cancel</button>
+      <button class="solid" id="vbSave">Save</button>
+    </div>
+  </form>
+</dialog>
 <dialog id="captureBox" aria-labelledby="captureHeading">
   <form id="captureForm">
     <div class="spreadHead"><h2 id="captureHeading">Clear your head</h2><button type="button" id="closeCapture" aria-label="Close batch planner">×</button></div>
@@ -642,7 +801,14 @@ $("gl").innerHTML=m.goals.length?m.goals.map((g,i)=>`<div class="row"><input typ
 const n=m.goals.length,d=m.goals.filter(g=>g.done).length;$("gprog").innerHTML=`<span>${d} / ${n}</span><small>goals done</small><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div>`}
 $("book2").addEventListener("input",e=>{const t=e.target,m=M();if(t.dataset.b!=null)m.best[+t.dataset.b][t.dataset.f]=t.value;else if(t.dataset.g!=null){m.goals[+t.dataset.g][t.dataset.f]=t.dataset.f=="done"?t.checked:t.value;if(t.dataset.f=="done"){save();moments();return}}else return;save()});
 $("book2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=M(),id=b.id;if(id=="addbm")m.best.push({day:"",t:""});else if(id=="addg")m.goals.push({t:"",done:false});else if(b.dataset.rb!=null)m.best.splice(+b.dataset.rb,1);else if(b.dataset.rg!=null)m.goals.splice(+b.dataset.rg,1);else return;save();moments();if(id=="addbm")focusLast("#bm textarea");if(id=="addg")focusLast("#gl input[type=text]")});
-document.querySelectorAll("#spreads button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#spreads button").forEach(x=>x.setAttribute("aria-selected",x==b));["book","book2","book3","book4","weekly"].forEach(id=>$(id).hidden=id!=b.dataset.s);if(b.dataset.s==="weekly"||b.dataset.s==="book4")weekPlanner.open()});
+document.querySelectorAll("#spreads button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#spreads button").forEach(x=>x.setAttribute("aria-selected",x==b));
+  document.querySelectorAll("#spreads [data-s]").forEach(tab=>$(tab.dataset.s).hidden=tab!==b);
+  if(b.dataset.s==='vision') visionBoard.open();
+  if(b.dataset.s==='vision'||location.hash==='#vision'){
+    const hash={vision:'#vision',weekly:'#week',book4:'#month'}[b.dataset.s]||'';
+    if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
+  }
+  if(b.dataset.s==="weekly"||b.dataset.s==="book4")weekPlanner.open()});
 const STYLES=[{id:"notebook",name:"Notebook grid",desc:"The A5 grid notebook spread: memories and summary on the left, trackers on the right."},{id:"ink",name:"Ink log",desc:"Hand-marked ✕ / · boxes with rotated headers, mood faces and a hand-drawn sleep line."},{id:"hybrid",name:"Hybrid",desc:"Notebook grid with coloured blocks plus ink marks (✕ / ·), mood faces and the sleep line graph."}];
 function settings(){const c=db.settings;$("styles").innerHTML=STYLES.map(x=>`<button type="button" class="sty" data-st="${x.id}" aria-pressed="${c.style==x.id}"><b>${esc(x.name)}</b><small>${esc(x.desc)}</small></button>`).join("")+`<div class="sty new" style="border:1.5px dashed var(--ink)"><b>More styles</b><small>Coming soon. New layouts will be added here.</small></div>`;
 document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-selected",b.dataset.th==c.theme));
@@ -1128,13 +1294,287 @@ document.addEventListener("fullscreenchange",()=>{
   $("full").setAttribute("aria-label",label);
   $("full").title=label;
 });
+// Keep private photos out of the monthly JSON, localStorage and Firebase.
+const visionBoard=(()=>{
+  const board=$('vision'),cards=$('vbCards'),editor=$('vbEditor'),form=$('vbForm');
+  const field=$('vbText'),status=$('vbStatus'),error=$('vbError');
+  const palette={Butter:'#fff0ad',Mint:'#c8e8d7',Sky:'#cfe5fa',Lilac:'#e4dafa',Peach:'#ffd7c3',Ivory:'#fffdf6'};
+  const labels={image:'photo',note:'note',quote:'quote'};
+  let connection,items=[],draft,dragId,busy=false,loaded=false,revision=0;
+  const urls=new Map();
+
+  function database(){
+    if(!connection)connection=new Promise((resolve,reject)=>{
+      const request=indexedDB.open('habit-tracker-vision',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('cards',{keyPath:'id',autoIncrement:true});
+      request.onsuccess=()=>{
+        const db=request.result;
+        db.onversionchange=()=>{db.close();connection=null};
+        resolve(db);
+      };
+      request.onerror=()=>reject(request.error);
+    }).catch(e=>{connection=null;throw e});
+    return connection;
+  }
+
+  async function run(mode,work){
+    const db=await database();
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('cards',mode);
+      tx.onabort=()=>reject(tx.error||new Error('Write cancelled'));
+      const result=work(tx.objectStore('cards'));
+      tx.oncomplete=()=>resolve(result?.result);
+    });
+  }
+
+  function failure(e){
+    return e.name==='QuotaExceededError'?'Storage is full. Free some device space and try again.':
+      'Could not access your board. Allow site storage in this browser and try again.';
+  }
+
+  async function open(){
+    const token=++revision;
+    if(!loaded)status.textContent='';
+    try{
+      const records=await run('readonly',s=>s.getAll());
+      if(token!==revision)return;
+      items=records.sort((a,b)=>(a.order??a.id)-(b.order??b.id));
+      loaded=true;
+      draw();
+    }catch(e){
+      loaded=false;
+      status.textContent=failure(e);
+    }
+  }
+
+  function draw(){
+    for(const url of urls.values())URL.revokeObjectURL(url);
+    urls.clear();
+    cards.replaceChildren();
+    $('vbStart').hidden=items.length>0;
+    $('vbInfo').textContent=(items.length?items.length+(items.length===1?' card · ':' cards · '):'One board for ')+'all months';
+    $('vbHelp').textContent=items.length?'Select a card to edit it. '+(items.length>1?'Drag or use the arrows to rearrange.':''):'';
+    items.forEach((item,index)=>{
+      const card=document.createElement('article');
+      card.className='vb-card';
+      card.dataset.id=item.id;
+      const face=document.createElement('button');
+      face.className='vb-face';
+      face.dataset.kind=item.kind;
+      face.draggable=true;
+      face.setAttribute('aria-label','Edit '+labels[item.kind]+' '+(index+1)+(item.text?' — '+item.text.slice(0,120):''));
+      if(item.kind==='image'){
+        const img=document.createElement('img');
+        const url=URL.createObjectURL(item.blob);
+        urls.set(item.id,url);
+        img.src=url;img.alt=item.text||'Vision photo';img.draggable=false;img.loading='lazy';
+        face.append(img);
+      }else{
+        face.style.setProperty('--tint',palette[item.color]);
+        face.dataset.font=item.font;
+      }
+      if(item.text){
+        const text=document.createElement('span');
+        text.textContent=item.text;
+        face.append(text);
+      }
+      if(item.author){
+        const by=document.createElement('small');
+        by.textContent='— '+item.author;
+        face.append(by);
+      }
+      face.onclick=()=>edit(item);
+      const actions=document.createElement('div');
+      actions.className='vb-actions';
+      function action(text,label,handler,disabled=false){
+        const button=document.createElement('button');
+        button.textContent=text;
+        button.title=label;
+        button.setAttribute('aria-label',label);
+        button.onclick=handler;
+        button.disabled=disabled;
+        actions.append(button);
+      }
+      const name=labels[item.kind]+' '+(index+1);
+      if(items.length>1)action('←','Move '+name+' earlier',()=>move(item.id,index-1),!index);
+      action(item.kind==='image'&&!item.text?'Add caption':'Edit','Edit '+name,()=>edit(item));
+      if(items.length>1)action('→','Move '+name+' later',()=>move(item.id,index+1),index===items.length-1);
+      card.append(face,actions);
+      cards.append(card);
+    });
+  }
+
+  // Use the existing position values so a later upload always follows the final card.
+  async function move(id,to){
+    if(busy||!loaded)return;
+    const from=items.findIndex(item=>item.id===id);
+    if(from<0||from===to||to<0||to>=items.length)return;
+    busy=true;
+    const arranged=items.slice();
+    arranged.splice(to,0,...arranged.splice(from,1));
+    try{
+      await run('readwrite',s=>{
+        arranged.forEach((item,i)=>{
+          if(item.id===items[i].id)return;
+          const read=s.get(item.id);
+          read.onsuccess=()=>{
+            if(read.result)s.put({...read.result,order:items[i].order??items[i].id});
+          };
+        });
+      });
+      status.textContent='';
+      await open();
+      cards.querySelector('[data-id="'+id+'"] .vb-face')?.focus();
+    }catch(e){status.textContent=failure(e)}
+    finally{busy=false}
+  }
+
+  for(const [name,color] of Object.entries(palette)){
+    const radio=document.createElement('input');
+    radio.type='radio';radio.name='paper';radio.value=name;radio.title=name;
+    radio.setAttribute('aria-label',name);
+    radio.style.setProperty('--tint',color);
+    $('vbColors').append(radio);
+  }
+  function edit(item){
+    if(busy)return;
+    draft=item;
+    const image=item.kind==='image',quote=item.kind==='quote';
+    $('vbHeading').textContent=(item.id?'Edit ':'Add ')+labels[item.kind];
+    $('vbLabel').textContent=image?'Caption (optional)':quote?'Quote':'Note';
+    $('vbPreview').hidden=!image;
+    if(image)$('vbPreview').src=urls.get(item.id);
+    else $('vbPreview').removeAttribute('src');
+    field.value=item.text||'';
+    field.placeholder=image?'What does this image mean to you?':quote?'Words to remember…':'What do you want to make happen?';
+    field.rows=image?2:5;
+    field.required=!image;
+    $('vbAuthorLabel').hidden=!quote;
+    $('vbAuthor').value=item.author||'';
+    $('vbStyle').hidden=image;
+    form.elements.paper.value=item.color||(quote?'Lilac':'Butter');
+    $('vbFont').value=item.font||(quote?'serif':'hand');
+    $('vbDelete').hidden=!item.id;
+    $('vbSave').textContent=item.id?'Save changes':'Add '+labels[item.kind];
+    error.textContent='';
+    editor.showModal();
+    if(!image)field.focus();
+  }
+  $('vbClose').onclick=$('vbCancel').onclick=()=>editor.close();
+  async function commit(remove){
+    if(busy)return;
+    const text=field.value.trim();
+    if(!remove&&draft.kind!=='image'&&!text){
+      error.textContent='Write something before saving.';field.focus();return;
+    }
+    const item={...draft,text};
+    if(item.kind!=='image'){
+      item.color=form.elements.paper.value;
+      item.font=$('vbFont').value;
+      if(item.kind==='quote')item.author=$('vbAuthor').value.trim();
+    }
+    busy=true;
+    try{
+      const id=await run('readwrite',s=>remove?s.delete(item.id):s.put(item));
+      editor.close();
+      status.textContent='';
+      await open();
+      if(!remove)cards.querySelector('[data-id="'+id+'"] .vb-face')?.focus();
+    }catch(e){error.textContent=failure(e)}
+    finally{busy=false}
+  }
+  form.onsubmit=e=>{e.preventDefault();commit(false)};
+  $('vbDelete').onclick=()=>{
+    if(confirm('Delete this '+labels[draft.kind]+' from your Vision Board?'))commit(true);
+  };
+
+  // Decode and re-encode as a still image, dropping metadata and limiting storage.
+  async function photo(file){
+    if(!file.type.startsWith('image/')||file.size>32*1024*1024)throw new Error('Invalid file');
+    const img=new Image();
+    const src=URL.createObjectURL(file);
+    try{
+      img.src=src;
+      await img.decode();
+      const scale=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas=document.createElement('canvas');
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Invalid photo')),'image/webp',.89));
+    }finally{URL.revokeObjectURL(src)}
+  }
+  async function upload(files){
+    if(!files.length||busy)return;
+    busy=true;
+    let skipped=0,first,issue='';
+    try{
+      for(const [i,file] of files.entries()){
+        status.textContent='Adding photo '+(i+1)+' of '+files.length+'…';
+        let blob;
+        try{blob=await photo(file)}catch{skipped++;continue}
+        const id=await run('readwrite',s=>s.add({kind:'image',blob,text:''}));
+        first??=id;
+      }
+    }catch(e){issue=failure(e)}
+    finally{
+      busy=false;
+      status.textContent=issue||(skipped?'Skipped '+skipped+' unsupported or oversized file(s). Try JPG, PNG or WebP under 32 MB.':'');
+      await open();
+      if(!board.hidden&&!status.textContent)cards.querySelector('[data-id="'+first+'"] .vb-face')?.focus();
+    }
+  }
+  board.querySelectorAll('[data-vb]').forEach(btn=>btn.onclick=()=>{
+    if(busy)return;
+    if(btn.dataset.vb==='image')$('vbFiles').click();
+    else edit({kind:btn.dataset.vb});
+  });
+  $('vbFiles').onchange=e=>{upload([...e.target.files]);e.target.value=''};
+  document.addEventListener('paste',e=>{
+    if(board.hidden||editor.open||!e.clipboardData?.files.length)return;
+    e.preventDefault();upload([...e.clipboardData.files]);
+  });
+  function clearDrop(){
+    board.classList.remove('dropping');
+    cards.querySelector('.over')?.classList.remove('over');
+  }
+  cards.ondragstart=e=>{
+    const card=e.target.closest('.vb-card');
+    if(!card)return;
+    dragId=Number(card.dataset.id);
+    e.dataTransfer.setData('text/plain',String(dragId));
+    e.dataTransfer.effectAllowed='move';
+  };
+  board.ondragover=e=>{
+    if(!dragId&&!e.dataTransfer.types.includes('Files'))return;
+    e.preventDefault();
+    clearDrop();
+    if(dragId)e.target.closest('.vb-card')?.classList.add('over');
+    else board.classList.add('dropping');
+  };
+  board.ondragleave=e=>{if(!board.contains(e.relatedTarget))clearDrop()};
+  board.ondragend=()=>{dragId=null;clearDrop()};
+  board.ondrop=e=>{
+    e.preventDefault();clearDrop();
+    const target=e.target.closest('.vb-card');
+    if(e.dataTransfer.files.length)upload([...e.dataTransfer.files]);
+    else if(dragId&&target)move(dragId,items.findIndex(item=>item.id===Number(target.dataset.id)));
+    dragId=null;
+  };
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden&&!board.hidden&&!editor.open&&!busy)open();
+  });
+  return {open};
+})();
+
 setTheme(db.settings.theme,true);render();initCloud();
-function openLinkedWeek(){
+function openLinkedPage(){
+  if(location.hash==='#vision')$('visionTab').click();
   if(location.hash==='#month')document.querySelector('[data-s=book4]').click();
   if(location.hash==='#week')document.querySelector('[data-s=weekly]').click();
 }
-openLinkedWeek();
-addEventListener('hashchange',openLinkedWeek);
+openLinkedPage();
+addEventListener('hashchange',openLinkedPage);
 </script>
 </body>
 </html>
