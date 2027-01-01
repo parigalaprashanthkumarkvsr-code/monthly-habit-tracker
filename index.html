@@ -278,6 +278,54 @@ td.h2 .cell{color:var(--ink)!important}
 @media(max-width:720px){#spreads button:last-child{grid-column:1/-1}}
 #repeatDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));font-size:15px}
 @media(max-width:355px){#repeatDays{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* The weekly agenda and daily log share the notebook's ink and paper. */
+.weekViews{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.weekViews button{font-size:15px}
+.weekViews [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.weekViews .weekProgress{flex:1 1 200px;max-width:295px;margin:0 0 0 auto}
+.weekViews .bar{height:7px}
+.dayHeading{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#dayRing{border-radius:50%;background:conic-gradient(var(--teal) var(--progress),var(--grid) 0);width:62px;height:62px;padding:5px;flex:none}
+#dayRing span{border-radius:50%;display:grid;place-items:center;height:100%;font:600 23px Caveat,cursive;background:var(--paper)}
+.dayHeading>div:last-child{flex:1 1 115px}
+#dayCount{font-size:14px;color:var(--soft)}
+#nextPlan{font-size:15px;color:var(--pen);margin-top:7px}
+#dayHabits{display:flex;gap:5px;flex-wrap:wrap}
+#dayHabits button{padding:3px 8px;display:flex;gap:5px;align-items:center;font-size:15px;text-align:left;max-width:100%}
+#dayHabits b{display:grid;place-items:center;border:1px solid var(--soft);border-radius:4px;width:18px;height:18px;font:14px sans-serif;flex:none}
+#dayHabits [data-mark="1"]{background:var(--wash)}
+#dayHabits [data-mark="1"] b{background:var(--teal);color:#102521;border-color:var(--teal)}
+#dayHabits [data-mark="2"] b{background:var(--today)}
+#dayHabits [data-mark="3"]{opacity:.68}
+#dayMemory{min-height:65px;font-size:16px}
+#weekList{background:var(--paper);border:1.5px solid var(--ink);border-radius:6px}
+.listDay{border-bottom:1px solid var(--rule);padding:8px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px;align-items:start}
+.listDay.selected{background:var(--wash)}
+.listDay:last-child{border-bottom:0}
+.listDay .listDate{display:grid;text-align:left;background:none;border:none;padding:2px 4px;font:600 22px Caveat,cursive}
+.listDay .listDate small{font:14px "Patrick Hand",sans-serif;color:var(--soft)}
+.listDay .listDate[aria-pressed=true]{background:var(--today)}
+.listDay .agendaItem:last-child{border:0}
+.listDay .addListed{border:0;background:none;color:var(--pen);font-size:15px;padding:0 4px;text-align:left}
+.listDay .agendaItem button{display:grid;grid-template-columns:minmax(85px,150px) 1fr;gap:6px}
+.listDay .agendaItem small{font-size:14px}
+#pl .row{grid-template-columns:auto minmax(0,1fr) auto auto}
+#pl .row .scheduleItem{font-size:14px;color:var(--pen);line-height:1.3;border:1px solid var(--rule,var(--grid));background:var(--paper);padding:5px}
+.dateLink{background:transparent;border:0;padding:0;width:100%;height:100%;font:inherit;color:var(--pen);text-decoration:underline;text-underline-offset:2px}
+#dayPage #monthNote .noteWeek{margin-top:12px}
+@container(max-width:730px){
+  .listDay{grid-template-columns:minmax(0,1fr);gap:2px}
+  .listDay .listDate{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .listDay .agendaItem button{display:block}
+  .weekViews .weekProgress{flex-basis:100%;max-width:none}
+  #dayPage{scroll-margin-top:10px}
+}
+@container(max-width:420px){
+  #pl .row{grid-template-columns:auto minmax(0,1fr) auto}
+  #pl .row input[type=text]{grid-area:1/2/2/3;width:100%}
+  #pl .scheduleItem{grid-area:2/2/3/3;justify-self:start}
+  #pl .row [data-rp]{grid-area:1/3/2/4}
+}
 </style>
 </head>
 <body>
@@ -375,18 +423,34 @@ td.h2 .cell{color:var(--ink)!important}
   <div id="weekMessage" role="status"></div>
   <div class="weekbody">
     <div class="calendar">
+      <div class="weekViews">
+        <button data-view="grid" aria-pressed="true">Timetable</button>
+        <button data-view="list" aria-pressed="false">Week list</button>
+        <div class="weekProgress"><span id="weekCount"></span><div class="bar"><i id="weekFill"></i></div></div>
+      </div>
+      <div id="weekList" hidden></div>
+      <div id="timeView">
       <div id="dayStrip" aria-label="Select a day"></div>
       <div id="timeGrid" tabindex="0" role="region" aria-label="Weekly schedule, scroll for more hours"></div>
       <small class="guide">Select a date to see its list. Tap an hour to plan it.</small>
+      </div>
     </div>
     <aside id="dayPage">
-      <h2 id="dayLabel" style="--c:var(--tab)"></h2>
-      <div class="weekProgress"><span id="weekCount"></span><div class="bar"><i id="weekFill"></i></div></div>
+      <div class="dayHeading">
+        <div id="dayRing" title="Completed plans, priorities and habits"><span></span></div>
+        <div><h2 id="dayLabel" style="--c:var(--tab)"></h2><div id="dayCount"></div></div>
+      </div>
+      <div id="nextPlan"></div>
       <h3>Top three</h3>
       <div id="priorities"></div>
       <h3>Day’s schedule</h3>
       <div id="agenda"></div>
       <button id="addDay">+ Add to this day</button>
+      <h3>Daily habits</h3>
+      <div id="dayHabits"></div>
+      <small id="markHint">Tap to cycle through done, partial, skipped and open.</small>
+      <h3><label for="dayMemory">One line about the day</label></h3>
+      <textarea id="dayMemory" placeholder="A memory to keep"></textarea>
       <div id="monthNote"></div>
     </aside>
   </div>
@@ -462,7 +526,7 @@ function table(){
 const H=db.habits,C=db.custom;let t=`<tr><th rowspan=2>Day</th><th class=g colspan=${H.length}>habit</th><th class=g colspan=${C.items.length+(C.counter?1:0)}>${esc(C.title)}</th>${hyb()?`<th class=g colspan=3>mood</th>`:""}<th class=g colspan=4>sleep</th><th class=g>water</th>${hyb()?`<th class=g>line</th>`:""}</tr><tr>`;
 H.forEach((h,i)=>t+=`<th class="${i?"":"gl"}" title="${esc(h[1])}">${esc(L(h[1],h[0]))}</th>`);
 C.items.forEach((p,i)=>t+=`<th class="${i?"":"gl"}" title="${esc(p)}">${esc(L(p))}</th>`);t+=`${C.counter?`<th>${esc(C.counter)}</th>`:""}${hyb()?`<th class=gl>😊</th><th>😐</th><th>😞</th>`:""}<th class=gl>From</th><th>To</th><th>Hrs</th><th>?</th><th class=gl>250 ml × 8</th>${hyb()?`<th class=gl><div class="ax">${[9,8,7,6,5,4].map(x=>`<span>${x}</span>`).join("")}</div></th>`:""}</tr>`;
-for(let n=1;n<=dim();n++){const d=D(n);t+=`<tr class="${isToday(n)?"today":""}"><td>${n}</td>`;
+for(let n=1;n<=dim();n++){const d=D(n);t+=`<tr class="${isToday(n)?"today":""}"><td><button class="dateLink" data-open-day="${n}" aria-label="Open weekly plan for day ${n}">${n}</button></td>`;
 H.forEach((h,i)=>t+=`<td class="${i?"":"g"} ${fc(d.h[i],"ft")}"><button class="cell t ${d.h[i]?"on":""}" data-k="h" data-n="${n}" data-i="${i}" aria-pressed="${!!d.h[i]}" aria-label="${esc(h[1])}, day ${n}">${gl(d.h[i])}</button></td>`);
 C.items.forEach((p,i)=>t+=`<td class="${i?"":"g"} ${fc(d.p[i],"fp")}"><button class="cell p ${d.p[i]?"on":""}" data-k="p" data-n="${n}" data-i="${i}" aria-pressed="${!!d.p[i]}" aria-label="${esc(p)}, day ${n}">${gl(d.p[i])}</button></td>`);
 if(C.counter)t+=`<td><input type=number min=0 max=40 value="${d.s||""}" placeholder="–" data-k="s" data-n="${n}" aria-label="${esc(C.counter)}, day ${n}"></td>`;
@@ -522,7 +586,7 @@ function inkTable(){const I=db.ink,n=dim();let t=`<tr><th>Day</th>`;
 I.g.forEach(g=>g.forEach((nm,i)=>t+=`<th class="vt ${i?"":"gb"}"><span>${esc(nm)}</span></th>`));
 ["😊","😐","😞"].forEach((e,i)=>t+=`<th class="${i?"":"gb"}" style="font-size:15px">${e}</th>`);
 t+=`<th class="vt gb"><span>Slept at</span></th><th class="vt"><span>Woke up</span></th><th class="vt"><span>Hrs</span></th><th class="gb"><div class="ax">${[9,8,7,6,5,4].map(x=>`<span>${x}</span>`).join("")}</div></th></tr>`;
-for(let r=1;r<=n;r++){const d=D(r);d.ik=d.ik||[[],[]];t+=`<tr class="${isToday(r)?"today":""}"><td>${r}</td>`;
+for(let r=1;r<=n;r++){const d=D(r);d.ik=d.ik||[[],[]];t+=`<tr class="${isToday(r)?"today":""}"><td><button class="dateLink" data-open-day="${r}" aria-label="Open weekly plan for day ${r}">${r}</button></td>`;
 I.g.forEach((g,gi)=>g.forEach((nm,i)=>{const v=d.ik[gi][i]||0;t+=`<td class="${i?"":"gb"}"><button class="mk" type="button" data-g="${gi}" data-i="${i}" data-n="${r}" data-v="${v}" aria-label="${esc(nm)}, day ${r}">${["","✕","/","·"][v]}</button></td>`}));
 for(let k=1;k<=3;k++)t+=`<td class="${k==1?"gb":""}"><button class="mk" type="button" data-mo="${k}" data-n="${r}" aria-pressed="${d.mo==k}" aria-label="${["Good","Okay","Low"][k-1]} mood, day ${r}">${d.mo==k?"✕":""}</button></td>`;
 t+=`<td class="gb"><input class="tm" type="time" value="${d.a||""}" data-k="a" data-n="${r}" aria-label="Fell asleep, day ${r}"></td><td><input class="tm" type="time" value="${d.b||""}" data-k="b" data-n="${r}" aria-label="Woke up, day ${r}"></td><td class="ih" id="ih${r}">${hours(d)==null?"–":hours(d).toFixed(1)}</td>`;
@@ -538,10 +602,10 @@ function applyStyle(){const k=db.settings.style=="ink";$("nbk").hidden=k;$("ink"
 function plan(){const m=M();m.plan=m.plan||{focus:"",items:[],weeks:["","","","",""],notes:""};const P=m.plan;$("pf").value=P.focus||"";$("pn").value=P.notes||"";
 const n=dim(),rg=["1–7","8–14","15–21","22–28","29–"+n];
 $("wk").innerHTML=rg.slice(0,n>28?5:4).map((r,i)=>`<label class="wkb"><span>Week ${i+1} · days ${r}</span><textarea data-w="${i}" placeholder="Plan for this week" aria-label="Week ${i+1} plan">${esc(P.weeks[i]||"")}</textarea></label><button class="noteWeek" data-week-start="${1+i*7}">Open week of ${ym.toLocaleString("en",{month:"short"})} ${1+i*7} ↗</button>`).join("");
-$("pl").innerHTML=P.items.length?P.items.map((g,i)=>`<div class="row"><input type="checkbox" ${g.done?"checked":""} data-pi="${i}" data-f="done" aria-label="Plan item ${i+1} done"><input type="text" value="${esc(g.t)}" placeholder="A plan item" data-pi="${i}" data-f="t" aria-label="Plan item ${i+1}"><button type="button" data-rp="${i}" aria-label="Delete plan item ${i+1}">×</button></div>`).join(""):`<p class="empty">No plan items yet. Add the steps you want to take this month.</p>`;
+$("pl").innerHTML=P.items.length?P.items.map((g,i)=>`<div class="row"><input type="checkbox" ${g.done?"checked":""} data-pi="${i}" data-f="done" aria-label="Plan item ${i+1} done"><input type="text" value="${esc(g.t)}" placeholder="A plan item" data-pi="${i}" data-f="t" aria-label="Plan item ${i+1}"><button type="button" class="scheduleItem" data-schedule="${i}">${weekPlanner.linked(g)?"View in week":"Schedule"}</button><button type="button" data-rp="${i}" aria-label="Delete plan item ${i+1}">×</button></div>`).join(""):`<p class="empty">No plan items yet. Add the steps you want to take this month.</p>`;
 const t=P.items.length,d=P.items.filter(g=>g.done).length;$("pprog").innerHTML=`<span>${d} / ${t}</span><small>plan items done</small><div class="bar"><i style="width:${t?d/t*100:0}%"></i></div>`}
-$("book4").addEventListener("input",e=>{const t=e.target,m=M(),P=(m.plan=m.plan||{focus:"",items:[],weeks:["","","","",""],notes:""});if(t.id=="pf")P.focus=t.value;else if(t.id=="pn")P.notes=t.value;else if(t.dataset.w!=null)P.weeks[+t.dataset.w]=t.value;else if(t.dataset.pi!=null){P.items[+t.dataset.pi][t.dataset.f]=t.dataset.f=="done"?t.checked:t.value;if(t.dataset.f=="done"){save();plan();return}}else return;save()});
-$("book4").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const P=M().plan;if(!P)return;const add=b.id=="addp";if(add)P.items.push({t:"",done:false});else if(b.dataset.rp!=null)P.items.splice(+b.dataset.rp,1);else return;save();plan();if(add)focusLast("#pl input[type=text]")});
+$("book4").addEventListener("input",e=>{const t=e.target,m=M(),P=(m.plan=m.plan||{focus:"",items:[],weeks:["","","","",""],notes:""});if(t.id=="pf")P.focus=t.value;else if(t.id=="pn")P.notes=t.value;else if(t.dataset.w!=null)P.weeks[+t.dataset.w]=t.value;else if(t.dataset.pi!=null){P.items[+t.dataset.pi][t.dataset.f]=t.dataset.f=="done"?t.checked:t.value;weekPlanner.updateLinked(P.items[+t.dataset.pi]);if(t.dataset.f=="done"){save();plan();return}}else return;save()});
+$("book4").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const P=M().plan;if(!P)return;const add=b.id=="addp";if(add)P.items.push({t:"",done:false});else if(b.dataset.schedule!=null)return weekPlanner.schedule(P.items[+b.dataset.schedule],+b.dataset.schedule);else if(b.dataset.rp!=null){weekPlanner.unlink(P.items[+b.dataset.rp]);P.items.splice(+b.dataset.rp,1)}else return;save();plan();if(add)focusLast("#pl input[type=text]")});
 // Calendar dates use local noon to stay on the same day across clock changes.
 const weekPlanner=(()=>{
   const weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],all=[0,1,2,3,4,5,6],work=all.slice(0,5);
@@ -594,6 +658,7 @@ const weekPlanner=(()=>{
     updateClock();
     const h=grid.querySelector('.slot').offsetHeight;
     grid.scrollTop=minute!=null?Math.max(0,(minute/60-1.25)*h):weekChanged?6*h:old;
+    if(!$('weekList').hidden)listWeek(dates);
     dayPage();
   }
   function updateClock(){
@@ -618,24 +683,122 @@ const weekPlanner=(()=>{
       return '<button class="appointment '+(e.repeat.length?'routine ':'')+(checked(e,s)?'finished':'')+'" data-event="'+index(e)+'" data-date="'+s+'" title="'+label+'" aria-label="'+label+'" style="top:'+top/14.4+'%;height:calc('+duration/14.4+'% - 2px);left:'+lane*width+'%;width:calc('+width+'% - 2px)">'+esc(e.title)+(e.dur>=46?'<small>'+hm(e.time)+'</small>':'')+'</button>';
     }).join('')).join('');
   }
+  // Share the monthly tracker records so both views always show the same marks.
+  function marks(){
+    const day=D(date(sel).getDate());
+    if(db.settings.style==='ink'){
+      day.ik??=[[],[]];
+      return db.ink.g.flatMap((names,g)=>names.map((name,i)=>({name,i,values:day.ik[g]})));
+    }
+    return db.habits.map((habit,i)=>({name:habit[1],i,values:day.h}));
+  }
+  function progress(){
+    const daily=events(sel),top=(state().priorities[sel]||[]).filter(t=>t?.title?.trim());
+    const habits=marks().filter(h=>h.name.trim());
+    const done=daily.filter(e=>checked(e,sel)).length+top.filter(t=>t.done).length+habits.filter(h=>h.values[h.i]===1).length;
+    const total=daily.length+top.length+habits.length,percent=total?Math.round(100*done/total):0;
+    $('dayCount').textContent=done+' of '+total+' done'+(sel===today()?' today':'');
+    $('dayRing').style.setProperty('--progress',percent+'%');
+    $('dayRing').firstElementChild.textContent=percent+'%';
+    const next=daily.find(e=>!checked(e,sel));
+    $('nextPlan').textContent=next?'Next up · '+hm(next.time)+' · '+next.title:daily.length?'All scheduled plans complete.':'';
+  }
+  function logHabits(){
+    const advanced=db.settings.style!=='notebook';
+    $('dayHabits').innerHTML=marks().map(({name,values,i},j)=>{
+      const v=values[i]||0,mark=['','✓','/','·'][v],label=['open','done','partly done','skipped'][v];
+      return name.trim()?'<button data-log="'+j+'" data-mark="'+v+'" aria-label="'+esc(name)+', '+label+'"><b>'+mark+'</b><span>'+esc(name)+'</span></button>':'';
+    }).join('');
+    $('markHint').hidden=!advanced;
+    progress();
+  }
+  function agendaRow(e,s){
+    return '<div class="agendaItem"><input type="checkbox" data-done="'+index(e)+'" data-date="'+s+'" aria-label="Complete '+esc(e.title)+' on '+md(s)+'" '+(checked(e,s)?'checked':'')+'><button data-event="'+index(e)+'" data-date="'+s+'"><small>'+eventTime(e)+'</small><span>'+esc(e.title)+'</span></button></div>';
+  }
+  function listWeek(dates){
+    $('weekList').innerHTML=dates.map(s=>{
+      const items=events(s),count=items.filter(e=>checked(e,s)).length;
+      return '<section class="listDay '+(s===sel?'selected':'')+'"><button class="listDate" data-date="'+s+'" aria-pressed="'+(s===sel)+'">'+weekdays[dow(s)]+' '+md(s)+'<small>'+(items.length?count+' of '+items.length+' done':'No plans')+'</small></button><div>'+items.map(e=>agendaRow(e,s)).join('')+'<button class="addListed" data-on="'+s+'">+ Add plan</button></div></section>';
+    }).join('');
+  }
+  for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>{
+    const list=b.dataset.view==='list';
+    $('weekList').hidden=!list;$('timeView').hidden=list;
+    for(const x of document.querySelectorAll('[data-view]'))x.setAttribute('aria-pressed',x===b);
+    if(list)listWeek(all.map(i=>add(mon(sel),i)));
+    else{delete $('timeGrid').dataset.week;draw(events(sel)[0]?.time??420)}
+  };
+  $('dayHabits').onclick=e=>{
+    const b=e.target.closest('[data-log]');if(!b)return;
+    const h=marks()[+b.dataset.log],v=h.values[h.i]||0;
+    h.values[h.i]=db.settings.style==='notebook'?(v?0:1):(v+1)%4;
+    save();logHabits();table();inkTable();stats();
+    $('dayHabits').querySelector('[data-log="'+b.dataset.log+'"]')?.focus({preventScroll:true});
+  };
+  $('dayMemory').oninput=e=>{
+    const day=date(sel).getDate();
+    D(day).mem=e.target.value;
+    $('mems').querySelector('[data-n="'+day+'"]').value=e.target.value;
+    save();
+  };
+  $('right').addEventListener('click',e=>{
+    const b=e.target.closest('[data-open-day]');if(!b)return;
+    sel=mk()+'-'+pad(b.dataset.openDay);
+    document.querySelector('[data-s=weekly]').click();
+    $('spreads').scrollIntoView();
+  });
+  // One checklist entry can have one linked time slot. Keep the original month
+  // as the owner even if the appointment moves to another month.
+  let pendingItem=null;
+  function linked(item){
+    return item.planId?state().events.find(e=>e.planId===item.planId):null;
+  }
+  function sourceItem(e){
+    return e?.planId?db.months[e.sourceMonth]?.plan?.items.find(t=>t.planId===e.planId):null;
+  }
+  function updateLinked(item){
+    const e=linked(item);
+    if(e){e.title=item.t.trim()||'Monthly task';e.done=item.done?[e.start]:[]}
+  }
+  function updateMonthly(e){
+    const item=sourceItem(e);
+    if(item){item.t=e.title;item.done=checked(e,e.start);plan()}
+  }
+  function unlink(item){
+    const e=linked(item);
+    if(e){delete e.planId;delete e.sourceMonth}
+  }
+  function schedule(item,i){
+    const other=linked(item);
+    if(other){
+      document.querySelector('[data-s=weekly]').click();
+      choose(other.start,other.time??420);$('spreads').scrollIntoView();
+      return;
+    }
+    if(!item.t.trim()){$('pl').querySelector('[data-pi="'+i+'"][type=text]').focus();return}
+    editor(null,sel,null,item);
+  }
   function dayPage(){
     $('dayLabel').textContent=dayTitle(sel);
     const top=state().priorities[sel]||[];
     $('priorities').innerHTML=[0,1,2].map(i=>'<label><input type="checkbox" data-top="'+i+'" aria-label="Finish priority '+(i+1)+'" '+(top[i]?.done?'checked':'')+'><input type="text" data-top="'+i+'" aria-label="Priority '+(i+1)+'" placeholder="Priority '+(i+1)+'" value="'+esc(top[i]?.title||'')+'"></label>').join('');
-    $('agenda').innerHTML=events(sel).map(e=>'<div class="agendaItem"><input type="checkbox" data-done="'+index(e)+'" aria-label="Complete '+esc(e.title)+'" '+(checked(e,sel)?'checked':'')+'><button data-event="'+index(e)+'" data-date="'+sel+'"><small>'+eventTime(e)+'</small>'+esc(e.title)+'</button></div>').join('')||'<div class="empty">No plans for this day yet.</div>';
+    $('agenda').innerHTML=events(sel).map(e=>agendaRow(e,sel)).join('')||'<div class="empty">No plans for this day yet.</div>';
+    $('dayMemory').value=D(date(sel).getDate()).mem||'';
+    logHabits();
     const p=M().plan,n=Math.floor((date(sel).getDate()-1)/7),note=p?.weeks?.[n];
     $('monthNote').innerHTML=(p?.focus?'<h3>Monthly focus</h3><p>'+esc(p.focus)+'</p>':'')+(note?'<h3>Notes for days '+(7*n+1)+'–'+Math.min(dim(),7*n+7)+'</h3><p>'+esc(note)+'</p>':'')+'<button class="noteWeek" id="toMonthly">Monthly plan ↗</button>';
   }
   function toggle(e,s){
     if(checked(e,s))e.done=e.done.filter(x=>x!==s);else e.done.push(s);
-    save();draw();
+    updateMonthly(e);save();draw();
   }
   $('weekly').addEventListener('input',({target:t})=>{
     if(t.id==='weekFocus')state().focus[mon(sel)]=t.value;
     else if(t.dataset.top!=null){
       const a=state().priorities[sel]??=[],entry=a[+t.dataset.top]??={title:'',done:false};
       if(t.type==='checkbox')entry.done=t.checked;else entry.title=t.value;
-    }else if(t.dataset.done!=null)return toggle(state().events[+t.dataset.done],sel);
+      progress();
+    }else if(t.dataset.done!=null)return toggle(state().events[+t.dataset.done],t.dataset.date);
     else return;
     save();
   });
@@ -644,7 +807,11 @@ const weekPlanner=(()=>{
     const d=b.dataset;
     if(d.event!=null)editor(state().events[+d.event],d.date);
     else if(d.hour!=null)editor(null,d.date,+d.hour*60);
-    else if(d.date)choose(d.date);
+    else if(d.on)editor(null,d.on);
+    else if(d.date){
+      choose(d.date);
+      if(b.classList.contains('listDate')&&$('dayPage').getBoundingClientRect().top>innerHeight*.75)$('dayPage').scrollIntoView();
+    }
     else if(b.id==='weekBack'||b.id==='weekNext')choose(add(sel,b.id==='weekBack'?-7:7));
     else if(b.id==='weekNow')choose(today(),(new Date()).getHours()*60);
     else if(b.id==='newEvent'||b.id==='addDay')editor(null,sel);
@@ -697,18 +864,22 @@ function parseLine(raw){
     state().events.push(item);$('quickText').value='';commit(item);
   };
   const dialog=$('eventDialog');
-  function editor(e,s,time=null){
+  function editor(e,s,time=null,item=null){
+    pendingItem=item;
+    const linkedTask=!!(item||sourceItem(e));
+    $('repeatDays').closest('fieldset').hidden=linkedTask;
     editing=e;occurrence=s;
     const v=e||ev('',s,time,30,[]),rep=v.repeat.length;
     $('eventHeading').textContent=e?'Edit plan':'New plan';
-    $('eventTitle').value=v.title;
+    $('eventTitle').value=item?item.t:v.title;
     $('eventDate').value=v.start;
     $('eventTime').value=v.time===null?'':clock(v.time);
     $('eventLength').value=v.dur;
     $('repeatDays').innerHTML=weekdays.map((name,i)=>'<label><input type="checkbox" value="'+i+'" '+(v.repeat.includes(i)?'checked':'')+'><span>'+name+'</span></label>').join('');
     $('repeatHint').textContent=rep?'Saving edits changes the whole series. Completion and skips apply only to '+md(s)+'.':'Leave all days unselected for a one-time plan.';
+    if(linkedTask)$('repeatHint').textContent='This one-time plan shares its title and completion with the monthly checklist.';
     $('occurrence').hidden=!e;$('deleteEvent').hidden=!e;
-    $('deleteEvent').textContent=rep?'Delete series':'Delete plan';
+    $('deleteEvent').textContent=linkedTask?'Unschedule':rep?'Delete series':'Delete plan';
     $('markEvent').textContent=checked(v,s)?'Mark open':'Mark complete';
     $('skipEvent').hidden=!rep;$('skipEvent').textContent='Skip '+md(s);
     $('eventTitle').setCustomValidity('');
@@ -722,22 +893,35 @@ function parseLine(raw){
     const time=t?+t.slice(0,2)*60+ +t.slice(3,5):null;
     const repeat=Array.from($('repeatDays').querySelectorAll('input:checked'),el=>+el.value);
     const entry=ev(title,$('eventDate').value,time,+$('eventLength').value,repeat);
+    if(pendingItem){
+      pendingItem.planId=crypto.randomUUID();
+      entry.planId=pendingItem.planId;entry.sourceMonth=mk();
+      entry.done=pendingItem.done?[entry.start]:[];
+    }else if(sourceItem(editing)){
+      entry.planId=editing.planId;entry.sourceMonth=editing.sourceMonth;
+    }
     if(editing){
       if(!repeat.length){
         entry.done=checked(editing,occurrence)?[entry.start]:[];
       }else{entry.done=editing.done;entry.skip=editing.skip}
       state().events[index(editing)]=entry;
     }else state().events.push(entry);
-    dialog.close();commit(entry);
+    updateMonthly(entry);
+    dialog.close();
+    if(pendingItem){document.querySelector('[data-s=weekly]').click();$('spreads').scrollIntoView()}
+    commit(entry);
   };
   $('closeEvent').onclick=()=>dialog.close();
   $('markEvent').onclick=()=>{dialog.close();toggle(editing,occurrence)};
   $('skipEvent').onclick=()=>{editing.skip.push(occurrence);dialog.close();save();draw()};
   $('deleteEvent').onclick=()=>{
-    if(!confirm(editing.repeat.length?'Delete this entire series, including past dates?':'Delete this plan?'))return;
-    state().events.splice(index(editing),1);dialog.close();save();draw();
+    const item=sourceItem(editing);
+    if(!confirm(item?'Remove the time slot and keep the monthly checklist item?':editing.repeat.length?'Delete this entire series, including past dates?':'Delete this plan?'))return;
+    state().events.splice(index(editing),1);
+    if(item){delete item.planId;plan()}
+    dialog.close();save();draw();
   };
-  return {open,syncMonth};
+  return {open,syncMonth,linked,updateLinked,unlink,schedule};
 })();
 
 function render(){head();legend();custom();table();mems();stats();moments();settings();ink();applyStyle();plan();weekPlanner.syncMonth()}
