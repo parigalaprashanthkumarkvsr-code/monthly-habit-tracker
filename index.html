@@ -475,6 +475,104 @@ td.h2 .cell{color:var(--ink)!important}
   #vision{overflow-wrap:anywhere}
 }
 @media(prefers-reduced-motion:reduce){.vb-samples button,.vb-face{transition:none}}
+/* A paper calendar with one square for each day. */
+#memoryCalendar{display:block;min-height:0;min-width:0;padding:0;background:var(--paper);overflow-wrap:anywhere}
+.calActions,.calFoot,.calOptions,.momentPhotoLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.calActions,.calFoot{padding:12px 16px}
+.calActions>:first-child{margin-right:auto}
+.calFoot{justify-content:space-between;color:var(--soft);font-size:14px}
+#calSheet{container-type:inline-size;display:grid;grid-template-columns:16.5% minmax(0,1fr);gap:2%;margin:0 1%;padding:1.5%;background:#faf9f5;color:#202138;border:1px solid #cbc8bf;box-shadow:0 3px 5px #25253613;font-family:Arial,sans-serif;isolation:isolate}
+.calRail,.calMain{min-width:0}
+.calRail{display:flex;flex-direction:column;gap:2.2cqi}
+.calNumber{font:400 10.3cqi/.93 Arial,sans-serif;letter-spacing:-.7cqi;padding-left:.6cqi;color:#222548;position:relative;margin-bottom:2.2cqi}
+.spark{position:absolute;right:1.3cqi;bottom:-3.6cqi;font-size:6.3cqi}
+.harlequin{height:5cqi;background:conic-gradient(from 45deg,#1e1d23 25%,#edece4 0 50%,#1e1d23 0 75%,#edece4 0) 0 0/5cqi 5cqi;transform:rotate(-1.5deg)}
+.calMemo{background:#fff9e8;border:1px solid #c6bfa9;padding:1cqi;box-shadow:0 .35cqi .55cqi #3d372826;position:relative;transform:rotate(-2deg);text-align:center;margin:1cqi 0 2cqi;z-index:2}
+.calMemo:after,.calMemo:before,.calLandscape:before{content:"";position:absolute;width:8cqi;height:2.4cqi;background:repeating-linear-gradient(0deg,#f29741ce 0 .28cqi,#ed8839cc .28cqi .4cqi);right:-1.6cqi;bottom:-.8cqi;transform:rotate(17deg)}
+.calMemo:before{background:#e6d6afa8;top:-.9cqi;left:3.5cqi;transform:rotate(5deg)}
+.calMemo small{font:600 1cqi/1.5 Arial,sans-serif;letter-spacing:.15cqi;text-transform:uppercase}
+.calMemo p{font:600 2cqi/1.22 Caveat,cursive;background:repeating-linear-gradient(transparent 0 2.3cqi,#746f5c30 2.3cqi 2.44cqi);margin:.65cqi 0;min-height:7.3cqi;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden}
+.calMemo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:.5cqi auto}
+.calMemo button{border:0;background:none;color:inherit;padding:0;width:100%;overflow-wrap:anywhere}
+.calMini{margin-top:auto;padding:0 .6cqi 1cqi;font-size:1.04cqi}
+.calMini strong{display:block;text-align:left;font-size:1.85cqi;margin-bottom:1.1cqi}
+.calMini div{display:grid;grid-template-columns:repeat(7,1fr);row-gap:.55cqi;text-align:center}
+.calMini span:nth-child(7n){color:#b54933}
+.calDate{display:flex;gap:5cqi;justify-content:flex-end;align-items:center;font-size:2.55cqi;letter-spacing:-.08cqi;margin:1cqi .6cqi 2.15cqi}
+.calWeek,#calDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.calWeek{font-size:1.9cqi;line-height:1.6;font-weight:600}
+#calDays{border-top:1px solid #aaa9a2;border-left:1px solid #aaa9a2}
+.calTile,.calOut{aspect-ratio:1;min-width:0;position:relative;background:#fffefa;color:#202138;border:0;border-bottom:1px solid #aaa9a2;border-right:1px solid #aaa9a2;border-radius:0;padding:0;overflow:hidden}
+.calOut{background:#f3f1eb}
+.calTile{display:flex;align-items:center;justify-content:center;font-size:1.5cqi}
+.calTile time{position:absolute;left:.42cqi;top:.4cqi;z-index:1;border-radius:50%;min-width:2.05cqi;padding:.23cqi .25cqi;font:600 1.24cqi/1.3 Arial,sans-serif;color:#333345;background:#ffffffd9}
+.calTile[aria-current=date] time{background:#263565;color:white}
+.calTile:hover,.calTile:focus-visible{outline:.24cqi solid #324c92;outline-offset:-.28cqi;z-index:2}
+.calTile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.calTile .dayText{font:600 1.8cqi/1.06 Caveat,"Segoe Print",cursive;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%;padding:0 .6cqi;margin-top:1.45cqi;transform:rotate(-2deg)}
+.calTile:nth-child(3n) .dayText{transform:rotate(2deg)}
+.calTile.photo .dayText{position:absolute;bottom:0;left:0;width:100%;text-align:left;-webkit-line-clamp:2;transform:none;background:linear-gradient(transparent,#17151aca 48%);color:white;padding:1.2cqi .55cqi .5cqi;font-size:1.57cqi;text-shadow:0 1px 3px #000}
+#calSheet.noCaptions .photo .dayText{display:none}
+.calMark{position:absolute;bottom:.35cqi;right:.5cqi;font-size:1.3cqi;color:#434a71}
+.photo .calMark{color:#ffe985;top:.3cqi;bottom:auto;text-shadow:0 1px 3px #000}
+.calOut .sticker{font:600 1.95cqi/1.08 Caveat,cursive;transform:rotate(-12deg);position:absolute;inset:1cqi;display:grid;place-content:center;color:#2e3774}
+.sticker b{font-size:4cqi;line-height:1;color:#367c90}
+.calLandscape{width:8cqi;height:9.6cqi;background:#ffeb8d;padding:.55cqi;transform:rotate(6deg);box-shadow:0 2px 4px #3332;margin:1cqi auto;position:relative}
+.calLandscape:before{top:-.22cqi;left:-1.1cqi;background:#44b9ceaa;width:4.5cqi;height:1.55cqi;transform:rotate(-40deg)}
+.calLandscape div{height:100%;background:radial-gradient(circle at 72% 23%,#fff285 0 9%,transparent 10%),linear-gradient(145deg,transparent 56%,#43887b 56% 73%,#263e88 73%),linear-gradient(35deg,#607dcc 46%,#f8f1cc 46% 50%,#93d8ec 50%)}
+.calOut:last-child{overflow:visible}
+#momentDialog{width:min(94vw,490px);max-height:92dvh;background:var(--paper);color:var(--ink);border:2px solid;border-radius:9px;padding:16px;font:17px/1.35 "Patrick Hand",sans-serif}
+#momentDialog::backdrop{background:#12151f87}
+#momentDialog .calActions{padding:8px 0}
+#momentDialog h2{margin:0;font-size:28px}
+#momentDialog small,#calMemory{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
+#momentDialog input[type=number]{background:var(--paper);color:inherit;font:inherit;width:75px;margin-left:8px;border:1px solid;border-radius:4px;padding:3px}
+#momentPreview img{display:block;width:100%;max-height:30vh;object-fit:contain;background:var(--grid);border-radius:4px}
+#momentError{color:var(--pen);margin:4px 0}
+.calOptions{margin:4px 0 10px}
+.calOptions [aria-pressed=true]{background:var(--today)}
+#momentDialog textarea{margin:5px 0;font-size:16px}
+#saveMoment{margin-left:auto}
+.starChoice{display:flex;gap:5px;align-items:center;margin:8px 0}
+.starChoice input{width:20px;height:20px}
+#bm .momentPhotoLine{grid-column:1/-1;margin:0 0 6px 0}
+#bm .momentPhotoLine button,#best #calJump{font-size:15px;color:var(--pen);border:1px dashed var(--soft);padding:6px 10px;background:var(--paper);line-height:1.25}
+.momentPhotoLine img{width:46px;height:46px;object-fit:cover;border-radius:4px}
+@container(max-width:760px){
+  #calSheet{grid-template-columns:100%;gap:0;padding:2%;margin:0 5px}
+  .calRail{display:grid;grid-template-columns:20% 1fr 22%;gap:3%;align-items:center;margin:1cqi 0 3cqi}
+  .calNumber{font-size:14cqi;align-self:start}
+  .harlequin{grid-column:1;grid-row:2;height:6cqi}
+  .calMemo{grid-column:2;grid-row:1/3;padding:1.5cqi;margin:0}
+  .calMemo small{font-size:2.1cqi}
+  .calMemo img{width:40%;float:left;margin:0 1cqi 0 0}
+  .calMemo p{font-size:3.5cqi;line-height:1.1;min-height:0;-webkit-line-clamp:3}
+  .calMini{grid-column:3;grid-row:1/3;margin:auto 0;padding:0;font-size:1.73cqi}
+  .calMini strong{font-size:2.75cqi}
+  .calDate{font-size:4cqi;margin:2cqi 0 1cqi}
+  .calWeek{font-size:3cqi}
+  .calTile{aspect-ratio:.86}
+  .calTile time{font-size:2.65cqi;min-width:3.6cqi}
+  .calTile .dayText{font-size:3cqi;-webkit-line-clamp:3;margin-top:3.5cqi}
+  .calTile.photo .dayText{font-size:2.8cqi;-webkit-line-clamp:1}
+  .calMark{font-size:2.45cqi}
+  .calActions,.calFoot{padding:9px}
+}
+@container(max-width:300px){.calTile time{font-size:4.2cqi}.calTile .dayText{display:none}.calMini{visibility:hidden}}
+@media print{
+  body:has(#memoryCalendar:not([hidden])){background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body:has(#memoryCalendar:not([hidden])) :is(header,#spreads,.calActions,.calFoot){display:none!important}
+  body:has(#memoryCalendar:not([hidden])) main{padding:0;max-width:none}
+  body:has(#memoryCalendar:not([hidden])) #stage{zoom:1!important}
+  #memoryCalendar{border:none;box-shadow:none;break-inside:avoid}
+  #calSheet{margin:auto;box-shadow:none;width:min(100%,110vh)}
+}
+#photoChoices{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;overflow:auto;max-height:27vh;margin:8px 0}
+#photoChoices button{padding:0;overflow:hidden;aspect-ratio:1}
+#photoChoices img{width:100%;height:100%;object-fit:cover}
+@media(max-width:720px){#spreads button:last-child{grid-column:1/-1}}
+@container(max-width:760px){.calOut{aspect-ratio:.86}}
+@media print{#calSheet button{outline:none!important}#memoryCalendar{background:#fff}}
 </style>
 </head>
 <body>
@@ -496,6 +594,7 @@ td.h2 .cell{color:var(--ink)!important}
 <div class="tabs" role="tablist" id="spreads">
 <button role="tab" aria-selected="true" data-s="book">Memories &amp; trackers</button>
 <button role="tab" aria-selected="false" data-s="book2">Best moments &amp; goals</button>
+<button role="tab" aria-selected="false" data-s="memoryCalendar">Calendar</button>
 <button role="tab" aria-selected="false" data-s="book4">Monthly plan</button>
 <button role="tab" aria-selected="false" data-s="weekly">Weekly plan</button>
 <button role="tab" aria-selected="false" data-s="vision" aria-controls="vision" id="visionTab">Vision Board</button>
@@ -525,10 +624,32 @@ td.h2 .cell{color:var(--ink)!important}
 </div>
 </section>
 </div>
+<div class="book" id="memoryCalendar" hidden>
+  <div class="calActions">
+    <span>Choose a day to add a photo or a best moment.</span>
+    <button type="button" id="calCaptions" aria-pressed="true">Captions on</button>
+    <button type="button" id="calPrint">Print calendar</button>
+  </div>
+  <section id="calSheet" aria-label="Monthly photo calendar">
+    <aside class="calRail">
+      <div class="calNumber"><span id="calNum"></span><span class="spark" aria-hidden="true">✦</span></div>
+      <div class="harlequin" aria-hidden="true"></div>
+      <div class="calMemo" id="calMemo"></div>
+      <div class="calMini" id="calMini"></div>
+    </aside>
+    <div class="calMain">
+      <div class="calDate"><span id="calName"></span><span id="calYear"></span></div>
+      <div class="calWeek" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div id="calDays"></div>
+    </div>
+  </section>
+  <div class="calFoot"><span id="calCount"></span><span>Photos stay in this browser on this device.</span></div>
+</div>
 <div class="book" id="book2" hidden>
 <section class="page" id="best" aria-label="Best moments page">
 <h2 style="--c:var(--purple)">Best moments of the month</h2>
-<div id="bm"></div><button type="button" id="addbm">+ Add moment</button>
+<p>Set a day to show a moment on your calendar.</p>
+<div id="bm"></div><button type="button" id="addbm">+ Add moment</button> <button id="calJump">Open calendar ↗</button>
 </section>
 <section class="page" id="goalpg" aria-label="Goals page">
 <h2 style="--c:var(--green)">Goals of the month</h2>
@@ -689,6 +810,32 @@ td.h2 .cell{color:var(--ink)!important}
 </section>
 </div></div>
 </main>
+<dialog id="momentDialog" aria-labelledby="momentHeading">
+  <form id="momentForm">
+    <div class="calActions"><h2 id="momentHeading">Best moment</h2><button type="button" id="momentClose" aria-label="Close moment">×</button></div>
+    <div id="momentOptions" class="calOptions"></div>
+    <label id="momentDayLabel">Day of the month<input type="number" id="momentDay" required min="1"></label>
+    <div id="momentPreview" hidden><img id="momentImage" alt="Selected photo"></div>
+    <div class="calActions">
+      <button type="button" id="pickMomentPhoto">+ Add photo</button>
+      <button type="button" id="pickFromBoard">From Vision Board</button>
+      <input id="momentFile" type="file" accept="image/*" hidden>
+      <button type="button" id="clearMomentPhoto" hidden>Remove photo</button>
+    </div>
+    <div id="photoChoices" hidden></div>
+    <label for="momentText">Best moment</label>
+    <textarea id="momentText" placeholder="What made this day special?" rows="3"></textarea>
+    <div id="calMemory" hidden></div>
+    <label class="starChoice"><input type="checkbox" id="starMoment"> Feature on this month’s cover</label>
+    <small id="momentHelp">Saving shows this entry on the calendar. Other moments for the day stay in Best moments. Photos are stored on this device.</small>
+    <div role="alert" id="momentError"></div>
+    <div class="calActions">
+      <button type="button" id="deleteMoment">Delete moment</button>
+      <button type="submit" id="saveMoment" class="solid">Save moment</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="vbEditor" aria-labelledby="vbHeading">
   <form id="vbForm">
     <div class="spreadHead"><h2 id="vbHeading"></h2><button type="button" id="vbClose" aria-label="Close editor">×</button></div>
@@ -795,17 +942,18 @@ $("legend").addEventListener("input",e=>{const t=e.target;if(t.dataset.i==null)r
 $("legend").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const add=b.id=="addh";if(add)db.habits.push(["•",""]);else if(b.dataset.del=="h"&&db.habits.length>1){rm("h",+b.dataset.i);db.habits.splice(+b.dataset.i,1)}else return;save();legend();table();stats();if(add)focusLast("#legend input")});
 $("custom").addEventListener("input",e=>{const C=db.custom,t=e.target,v=t.value;if(t.id=="ct")C.title=v.trim()||"Custom";else if(t.id=="cc")C.counter=v.trim().slice(0,8);else if(t.dataset.ci!=null){C.items[+t.dataset.ci]=v;t.previousElementSibling.textContent=L(v)}save();table();stats()});
 $("custom").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const C=db.custom,add=b.id=="addc";if(add)C.items.push("");else if(b.dataset.del=="c"&&C.items.length>1){rm("p",+b.dataset.i);C.items.splice(+b.dataset.i,1)}else return;save();custom();table();stats();if(add)focusLast("#citems input")});
-function moments(){const m=M();m.best=m.best||[];m.goals=m.goals||[];
-$("bm").innerHTML=m.best.length?m.best.map((b,i)=>`<div class="row"><input class="dn" type="number" min="1" max="31" value="${esc(b.day||"")}" placeholder="Day" data-b="${i}" data-f="day" aria-label="Day of moment ${i+1}"><textarea data-b="${i}" data-f="t" placeholder="A moment worth remembering" aria-label="Best moment ${i+1}">${esc(b.t)}</textarea><button type="button" data-rb="${i}" aria-label="Delete moment ${i+1}">×</button></div>`).join(""):`<p class="empty">No moments yet. Add the best thing that happened this month.</p>`;
+function moments(){queueMicrotask(()=>{if(!$("book2").hidden)scrapbook.refresh()});const m=M();m.best=m.best||[];m.goals=m.goals||[];
+$("bm").innerHTML=m.best.length?m.best.map((b,i)=>`<div class="row"><input class="dn" type="number" min="1" max="${dim()}" value="${esc(b.day||"")}" placeholder="Day" data-b="${i}" data-f="day" aria-label="Day of moment ${i+1}"><textarea data-b="${i}" data-f="t" placeholder="A moment worth remembering" aria-label="Best moment ${i+1}">${esc(b.t)}</textarea><button type="button" data-rb="${i}" aria-label="Delete moment ${i+1}">×</button>${scrapbook.thumb(b,i)}</div>`).join(""):`<p class="empty">No moments yet. Add the best thing that happened this month.</p>`;
 $("gl").innerHTML=m.goals.length?m.goals.map((g,i)=>`<div class="row"><input type="checkbox" ${g.done?"checked":""} data-g="${i}" data-f="done" aria-label="Goal ${i+1} done"><input type="text" value="${esc(g.t)}" placeholder="A goal for this month" data-g="${i}" data-f="t" aria-label="Goal ${i+1}"><button type="button" data-rg="${i}" aria-label="Delete goal ${i+1}">×</button></div>`).join(""):`<p class="empty">No goals yet. Add what you want to achieve this month.</p>`;
 const n=m.goals.length,d=m.goals.filter(g=>g.done).length;$("gprog").innerHTML=`<span>${d} / ${n}</span><small>goals done</small><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div>`}
 $("book2").addEventListener("input",e=>{const t=e.target,m=M();if(t.dataset.b!=null)m.best[+t.dataset.b][t.dataset.f]=t.value;else if(t.dataset.g!=null){m.goals[+t.dataset.g][t.dataset.f]=t.dataset.f=="done"?t.checked:t.value;if(t.dataset.f=="done"){save();moments();return}}else return;save()});
-$("book2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=M(),id=b.id;if(id=="addbm")m.best.push({day:"",t:""});else if(id=="addg")m.goals.push({t:"",done:false});else if(b.dataset.rb!=null)m.best.splice(+b.dataset.rb,1);else if(b.dataset.rg!=null)m.goals.splice(+b.dataset.rg,1);else return;save();moments();if(id=="addbm")focusLast("#bm textarea");if(id=="addg")focusLast("#gl input[type=text]")});
+$("book2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const m=M(),id=b.id;if(id=="addbm")m.best.push({day:"",t:""});else if(id=="addg")m.goals.push({t:"",done:false});else if(b.dataset.rb!=null)return scrapbook.erase(m.best[+b.dataset.rb]);else if(b.dataset.rg!=null)m.goals.splice(+b.dataset.rg,1);else return;save();moments();if(id=="addbm")focusLast("#bm textarea");if(id=="addg")focusLast("#gl input[type=text]")});
 document.querySelectorAll("#spreads button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#spreads button").forEach(x=>x.setAttribute("aria-selected",x==b));
   document.querySelectorAll("#spreads [data-s]").forEach(tab=>$(tab.dataset.s).hidden=tab!==b);
+  scrapbook.refresh();
   if(b.dataset.s==='vision') visionBoard.open();
-  if(b.dataset.s==='vision'||location.hash==='#vision'){
-    const hash={vision:'#vision',weekly:'#week',book4:'#month'}[b.dataset.s]||'';
+  if(['vision','memoryCalendar'].includes(b.dataset.s)||['#calendar','#vision'].includes(location.hash)){
+    const hash={vision:'#vision',memoryCalendar:'#calendar',weekly:'#week',book4:'#month'}[b.dataset.s]||'';
     if(location.hash!==hash)history.replaceState(null,'',location.pathname+location.search+hash);
   }
   if(b.dataset.s==="weekly"||b.dataset.s==="book4")weekPlanner.open()});
@@ -1254,7 +1402,271 @@ function parseLine(raw,sort=false){
   return {open,syncMonth,linked,updateLinked,unlink,schedule};
 })();
 
-function render(){head();legend();custom();table();mems();stats();moments();settings();ink();applyStyle();plan();weekPlanner.syncMonth()}
+// Calendar images stay in IndexedDB, separate from the text and Firebase payload.
+const scrapbook=(()=>{
+  let connection;
+  async function photoStore(action,key,blob){
+    if(!connection)connection=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('monthly-moment-photos',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('images');
+      req.onsuccess=()=>resolve(req.result);
+      req.onerror=()=>reject(req.error);
+    });
+    const store=await connection;
+    return new Promise((resolve,reject)=>{
+      const tx=store.transaction('images',action==='get'?'readonly':'readwrite');
+      const images=tx.objectStore('images');
+      const r=action==='put'?images.put(blob,key):images[action](key);
+      tx.oncomplete=()=>resolve(r.result);
+      tx.onabort=()=>reject(tx.error);
+    });
+  }
+  const urls=new Map();
+  function release(id){
+    if(urls.has(id))URL.revokeObjectURL(urls.get(id));
+    urls.delete(id);
+  }
+  async function hydrate(root){
+    const images=Array.from(root.querySelectorAll('img[data-moment-photo]'));
+    await Promise.all(images.map(async img=>{
+      const key=img.dataset.momentPhoto;
+      try{
+        if(!urls.has(key)){
+          const blob=await photoStore('get',key);
+          if(!blob)throw Error('No photo');
+          if(!img.isConnected)return;
+          if(!urls.has(key))urls.set(key,URL.createObjectURL(blob));
+        }
+        img.src=urls.get(key);
+        await img.decode();
+      }catch{
+        img.hidden=true;
+        img.parentElement?.classList.remove('photo');
+        if(img.parentElement)img.parentElement.title='Photo unavailable on this device';
+      }
+    }));
+  }
+  const img=id=>'<img alt="" data-moment-photo="'+esc(id)+'">';
+  function thumb(b,i){
+    return '<div class="momentPhotoLine">'+(b.photoId?img(b.photoId):'')+'<button type="button" data-edit-photo="'+i+'">'+(b.photoId?'View or replace photo':'+ Add photo')+'</button>'+(b.cover?'★ Cover':'')+'</div>';
+  }
+  const digits=n=>String(n).padStart(2,'0');
+  const named=d=>d.toLocaleDateString('en',{month:'long'});
+  const onDay=n=>M().best.filter(b=>+b.day===n);
+  function pick(n){
+    return onDay(n).filter(b=>b.photoId||b.t?.trim()).sort((a,b)=>(b.picked||0)-(a.picked||0)||Number(!!b.photoId)-Number(!!a.photoId))[0];
+  }
+  function miniature(){
+    const next=new Date(ym.getFullYear(),ym.getMonth()+1,1);
+    const count=new Date(next.getFullYear(),next.getMonth()+1,0).getDate();
+    const values=[...'MTWTFSS',...Array((next.getDay()+6)%7).fill(''),...Array.from({length:count},(_,i)=>i+1)];
+    $('calMini').innerHTML='<strong>'+named(next)+'</strong><div>'+values.map(x=>'<span>'+x+'</span>').join('')+'</div>';
+  }
+  const papers=['#ffdfdc','#fff1bd','#e1ead7','#d4e9f5','#e9e0f4','#f7e7d1'];
+  function draw(){
+    if($('memoryCalendar').hidden)return;
+    const first=(ym.getDay()+6)%7,n=dim(),total=Math.ceil((first+n)/7)*7;
+    const label=named(ym);
+    $('calNum').textContent=digits(ym.getMonth()+1);
+    $('calName').textContent=label;$('calYear').textContent=ym.getFullYear();
+    const valid=M().best.filter(b=>Number.isInteger(+b.day)&&+b.day>=1&&+b.day<=n&&(b.photoId||b.t?.trim()));
+    const cover=valid.find(b=>b.cover)||valid.find(b=>b.photoId)||valid[0];
+    const note=cover?.t||M().hl||'Little things to remember';
+    $('calMemo').innerHTML=cover?'<button type="button" data-cover="'+M().best.indexOf(cover)+'"><small>★ '+label+' '+cover.day+'</small>'+(cover.photoId?img(cover.photoId):'')+'<p>'+esc(note)+'</p></button>':'<small>Month notes</small><p>'+esc(note)+'</p>';
+    miniature();
+    let days=0,photos=0,html='';
+    for(let i=0;i<total;i++){
+      const day=i-first+1;
+      if(day<1||day>n){
+        let sticker='';
+        if(i===total-1)sticker='<div class="calLandscape"><div></div></div>';
+        else if(i===0)sticker='<div class="sticker">Good<br>times<b>✷</b></div>';
+        html+='<div aria-hidden="true" class="calOut">'+sticker+'</div>';continue;
+      }
+      const b=pick(day),text=b?.t?.trim()||M().d[day]?.mem?.trim()||'',id=b?.photoId;
+      if(id)photos++;
+      if(id||text)days++;
+      const description=label+' '+day+(id?', photo':'')+(text?', '+text:'');
+      const styles=!id&&text?' style="background:'+papers[(day*5+ym.getMonth())%papers.length]+'"':'';
+      html+='<button type="button" class="calTile'+(id?' photo':'')+'" data-cal-day="'+day+'" aria-label="'+esc(description)+'" title="'+esc(description)+'" '+(isToday(day)?'aria-current="date"':'')+styles+'>'+
+        (id?img(id):'')+'<time datetime="'+mk()+'-'+digits(day)+'">'+day+'</time>'+
+        (text?'<span class="dayText">'+esc(text)+'</span>':'')+(b?.cover?'<span class="calMark">★</span>':'')+'</button>';
+    }
+    $('calDays').innerHTML=html;
+    $('calCount').textContent=days+' of '+n+' days recorded · '+photos+' photo'+(photos===1?'':'s');
+    hydrate($('calSheet'));
+  }
+  const box=$('momentDialog');
+  let current=null,preview=null,draft=null,removePhoto=false,dirty=false,busy=false;
+  const tempUrls=[];
+  function hideBoardPicker(){
+    $('photoChoices').replaceChildren();$('photoChoices').hidden=true;
+    for(const url of tempUrls)URL.revokeObjectURL(url);
+    tempUrls.length=0;
+  }
+  $('pickFromBoard').onclick=async()=>{
+    if(!$('photoChoices').hidden){hideBoardPicker();return}
+    lock(true);$('momentError').textContent='';
+    try{
+      const items=await visionBoard.boardPhotos();
+      if(!items.length){$('momentError').textContent='No photos on this device’s Vision Board yet. Choose Add photo to upload one.';return}
+      $('photoChoices').hidden=false;
+      for(const [i,item] of items.entries()){
+        const btn=document.createElement('button'),photo=new Image();
+        btn.type='button';photo.alt=item.text||'Board photo '+(i+1);photo.loading='lazy';
+        photo.src=URL.createObjectURL(item.blob);tempUrls.push(photo.src);
+        btn.append(photo);
+        btn.onclick=()=>{
+          cleanup();draft=item.blob;removePhoto=false;dirty=true;
+          preview=URL.createObjectURL(draft);showPreview(preview);
+          if(!$('momentText').value.trim())$('momentText').value=item.text||'';
+          hideBoardPicker();
+        };
+        $('photoChoices').append(btn);
+      }
+    }catch{$('momentError').textContent='Unable to open Vision Board photos in this browser.'}
+    finally{lock(false)}
+  };
+
+  function cleanup(){
+    hideBoardPicker();
+    if(preview)URL.revokeObjectURL(preview);
+    preview=null;
+    $('momentImage').removeAttribute('src');
+  }
+  function showPreview(src){
+    $('momentPreview').hidden=!src;
+    $('clearMomentPhoto').hidden=!src;
+    $('pickMomentPhoto').textContent=src?'Replace photo':'+ Add photo';
+    if(src)$('momentImage').src=src;
+    else $('momentImage').removeAttribute('src');
+  }
+  function lock(value){
+    busy=value;
+    for(const t of box.querySelectorAll('button,input,textarea'))t.disabled=value;
+  }
+  async function edit(day,b=null,fromBest=false){
+    if(busy||dirty&&!confirm('Discard your unsaved changes?'))return;
+    cleanup();current=b;draft=null;removePhoto=false;dirty=false;
+    const valid=Number.isInteger(+day)&&+day>=1&&+day<=dim();
+    $('momentHeading').textContent=valid?new Date(ym.getFullYear(),ym.getMonth(),+day).toLocaleDateString('en',{weekday:'short',month:'long',day:'numeric'}):named(ym)+' moment';
+    $('momentDayLabel').hidden=valid;
+    $('momentDay').max=dim();$('momentDay').value=valid?day:'';
+    $('momentText').value=b?.t||'';
+    $('starMoment').checked=!!b?.cover;
+    $('momentError').textContent='';
+    $('deleteMoment').hidden=!b;
+    $('momentFile').value='';
+    const memory=valid?M().d[day]?.mem:'';
+    $('calMemory').hidden=!memory;
+    $('calMemory').textContent=memory?'Daily memory · '+memory:'';
+    const entries=valid?onDay(+day):[];
+    $('momentOptions').innerHTML=entries.length&&!fromBest?entries.map((v,i)=>'<button type="button" data-entry="'+M().best.indexOf(v)+'" aria-pressed="'+(v===b)+'">Moment '+(i+1)+'</button>').join('')+'<button type="button" data-another="'+day+'">+ New</button>':'';
+    showPreview(null);
+    if(!box.open)box.showModal();
+    if(b?.photoId){
+      lock(true);
+      try{
+        const blob=await photoStore('get',b.photoId);
+        if(!blob)throw Error('missing');
+        preview=URL.createObjectURL(blob);showPreview(preview);
+      }catch{$('momentError').textContent='Photo unavailable in this browser. You can select a replacement.'}
+      finally{lock(false)}
+    }
+  }
+  $('momentOptions').onclick=e=>{
+    const data=e.target.dataset;
+    if(data.entry!=null){const b=M().best[+data.entry];edit(+b.day,b)}
+    if(data.another)edit(+data.another);
+  };
+  $('calSheet').onclick=e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    if(btn.dataset.cover!=null){const b=M().best[+btn.dataset.cover];edit(+b.day,b)}
+    if(btn.dataset.calDay){const n=+btn.dataset.calDay;edit(n,pick(n)||onDay(n)[0])}
+  };
+  $('bm').addEventListener('click',e=>{
+    const i=e.target.dataset.editPhoto;
+    if(i!=null){const b=M().best[+i];edit(+b.day,b,true)}
+  });
+  $('pickMomentPhoto').onclick=()=>$('momentFile').click();
+  $('momentForm').oninput=e=>{if(e.target!==$('momentFile'))dirty=true};
+  $('momentFile').onchange=async e=>{
+    const file=e.target.files[0];if(!file)return;
+    lock(true);$('momentError').textContent='Preparing photo…';
+    const src=URL.createObjectURL(file);
+    try{
+      const photo=new Image();photo.src=src;await photo.decode();
+      const scale=Math.min(1,1600/Math.max(photo.naturalHeight,photo.naturalWidth));
+      const c=document.createElement('canvas');c.width=Math.max(1,Math.round(photo.naturalWidth*scale));c.height=Math.max(1,Math.round(photo.naturalHeight*scale));
+      const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(photo,0,0,c.width,c.height);
+      const blob=await new Promise(resolve=>c.toBlob(resolve,'image/jpeg',.9));
+      if(!blob)throw Error('invalid image');
+      cleanup();draft=blob;removePhoto=false;dirty=true;
+      preview=URL.createObjectURL(blob);showPreview(preview);
+      $('momentError').textContent='';
+    }catch{$('momentError').textContent='This photo could not be opened. Try a JPEG, PNG or WebP image.'}
+    finally{URL.revokeObjectURL(src);e.target.value='';lock(false)}
+  };
+  $('clearMomentPhoto').onclick=()=>{cleanup();draft=null;removePhoto=true;dirty=true;showPreview(null)};
+  function close(){
+    if(!busy&&(!dirty||confirm('Discard your unsaved changes?')))box.close();
+  }
+  box.oncancel=e=>{e.preventDefault();close()};
+  box.onclose=()=>{cleanup();draft=null;current=null;dirty=false};
+  $('momentClose').onclick=close;
+  function discard(id){
+    if(id){release(id);photoStore('delete',id).catch(()=>{})}
+  }
+  function persist(items){
+    const before=M().best;
+    M().best=items;
+    try{localStorage.setItem(KEY,JSON.stringify(db))}
+    catch{M().best=before;throw Error('storage')}
+    save();moments();draw();
+  }
+  $('momentForm').onsubmit=async e=>{
+    e.preventDefault();if(busy)return;
+    const day=+$('momentDay').value,text=$('momentText').value.trim();
+    const prev=current?.photoId;
+    if(!text&&!draft&&(!prev||removePhoto)){
+      $('momentError').textContent='Add a photo or write a moment before saving.';return;
+    }
+    lock(true);let newId;
+    try{
+      if(draft){newId=crypto.randomUUID();await photoStore('put',newId,draft)}
+      const b={...current,day:String(day),t:text,picked:M().best.reduce((last,x)=>Math.max(last,(x.picked||0)+1),Date.now()),cover:$('starMoment').checked};
+      if(newId)b.photoId=newId;
+      if(removePhoto)delete b.photoId;
+      const entries=M().best.map(x=>x===current?b:b.cover&&x.cover?{...x,cover:false}:x);
+      if(!current)entries.push(b);
+      persist(entries);
+      if(prev&&prev!==b.photoId)discard(prev);
+      box.close();
+    }catch{discard(newId);$('momentError').textContent='Could not save. Check available browser storage and try again.'}
+    finally{lock(false)}
+  };
+  function erase(b){
+    if(!b||!confirm('Delete this moment'+(b.photoId?' and its photo':'')+'?'))return;
+    try{persist(M().best.filter(x=>x!==b));discard(b.photoId);if(box.open)box.close()}
+    catch{alert('Unable to save changes in this browser.')}
+  }
+  $('deleteMoment').onclick=()=>erase(current);
+  $('calJump').onclick=()=>document.querySelector('[data-s=memoryCalendar]').click();
+  $('calCaptions').onclick=e=>{
+    const off=$('calSheet').classList.toggle('noCaptions');
+    e.target.textContent=off?'Captions off':'Captions on';e.target.setAttribute('aria-pressed',!off);
+  };
+  $('calPrint').onclick=async()=>{await hydrate($('calSheet'));window.print()};
+  function refresh(){
+    const keep=new Set(M().best.map(b=>b.photoId));
+    for(const id of urls.keys())if(!keep.has(id))release(id);
+    if(!$('book2').hidden)hydrate($('bm'));
+    draw();
+  }
+  return {refresh,thumb,erase};
+})();
+
+function render(){head();legend();custom();table();mems();stats();moments();settings();ink();applyStyle();plan();weekPlanner.syncMonth();scrapbook.refresh()}
 $("right").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k,n=+b.dataset.n,i=+b.dataset.i,d=D(n);
 if(k=="h"||k=="p")d[k][i]=hyb()?((d[k][i]||0)+1)%4:(d[k][i]?0:1);else if(k=="mo")d.mo=d.mo==i?0:i;else if(k=="q")d.q=d.q?0:1;else if(k=="w")d.w=d.w==i?i-1:i;
 save();table();stats()});
@@ -1564,11 +1976,15 @@ const visionBoard=(()=>{
   document.addEventListener('visibilitychange',()=>{
     if(!document.hidden&&!board.hidden&&!editor.open&&!busy)open();
   });
-  return {open};
+  async function boardPhotos(){
+    return (await run('readonly',s=>s.getAll())).filter(item=>item.kind==='image'&&item.blob);
+  }
+  return {open,boardPhotos};
 })();
 
 setTheme(db.settings.theme,true);render();initCloud();
 function openLinkedPage(){
+  if(location.hash==='#calendar')document.querySelector('[data-s=memoryCalendar]').click();
   if(location.hash==='#vision')$('visionTab').click();
   if(location.hash==='#month')document.querySelector('[data-s=book4]').click();
   if(location.hash==='#week')document.querySelector('[data-s=weekly]').click();
