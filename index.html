@@ -693,6 +693,87 @@ body:has(#vbShow[open]){overflow:hidden}
   #vision:is([data-tool=move],[data-tool=grid]) #vbModeTip{display:none}
   #vision #vbModes{padding-block:6px}
 }
+/* Monthly plan editor */
+#monthlyTools,.psHead,.psActions,.psRange,.psFoot>label,.psColor{display:flex;align-items:center;gap:8px}
+#monthlyTools{flex-wrap:wrap;justify-content:space-between;padding:0 0 10px;font-size:16px}
+#psStatus{color:var(--soft)}
+#psOpen{display:inline-flex;align-items:center;gap:8px;padding:6px 12px}
+#planStudio{background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:14px;margin:12px 12px 12px auto;max-height:none;width:min(420px,calc(100vw - 24px));max-width:none;height:calc(100dvh - 24px);padding:0;box-shadow:0 18px 65px #11182738;font:16px/1.35 "Patrick Hand",Arial,sans-serif}
+#planStudio[open]{display:flex;flex-direction:column}
+#planStudio::backdrop{background:#12173127}
+#planStudio button,#planStudio input,#planStudio select{font:inherit;color:inherit;min-width:0}
+#planStudio button{padding:6px 10px}
+#planStudio button:disabled{opacity:.38;cursor:default}
+#planStudio .solid,#planStudio button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+#planStudio :is(input,select):focus-visible{outline:2px solid var(--blue)}
+#planStudio :is(button,select):not(:disabled):hover{box-shadow:0 0 0 1px var(--ink)}
+.psHead{justify-content:space-between;padding:14px 18px 8px}
+.psHead h2{margin:0}
+#planStudio #psClose{font-size:24px;line-height:1}
+#psTabs,#psModes,.psPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#psTabs{margin:0;padding:6px 16px 12px;border-bottom:1px solid var(--grid)}
+#psBody{overflow:auto;padding:14px 16px 18px;min-height:0;flex:1;overscroll-behavior:contain}
+#planStudio h3{font:600 22px/1.2 Caveat,cursive;margin:14px 0 6px}
+#psPreview,#book4 .page{background-color:var(--paper);background-image:var(--ps-pattern);background-size:var(--ps-space) var(--ps-space);color:var(--ink);font-family:var(--ps-text);font-size:var(--ps-size)}
+#psPreview{border-radius:6px;border:1px solid var(--ink);padding:14px 12px;overflow-wrap:anywhere}
+#psPreview b{display:block;font:600 1.55em/1.15 var(--ps-title);border-left:10px solid var(--ps-accent,var(--green));padding-left:8px;margin-bottom:10px}
+#psPreview i{display:inline-block;width:16px;height:16px;vertical-align:middle;background:var(--ps-accent,var(--green));border:1px solid var(--ink);border-radius:4px}
+#psPalettes,#psPatterns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:6px 0 12px}
+#psPatterns{grid-template-columns:repeat(4,minmax(0,1fr))}
+#planStudio :is(#psPalettes,#psPatterns) button{font-size:14px;padding:5px;border-color:var(--grid)}
+#planStudio button[aria-pressed=true]{border-color:var(--ink)!important;box-shadow:inset 0 0 0 1px var(--ink)}
+#psPalettes i,#psPatterns i{display:block;height:27px;border:1px solid #7775;border-radius:3px;margin-bottom:4px}
+#psPatterns i{background-size:9px 9px;--grid:var(--soft)}
+#planStudio input[type=color]{width:38px;height:30px;padding:0;cursor:pointer;border:0;background:none}
+#planStudio .psColor{border:1px solid var(--grid);border-radius:6px;padding:3px 8px}
+#planStudio input[type=range]{flex:1;accent-color:var(--teal)}
+.psRange{margin:10px 0 18px}
+#planStudio select,#planStudio input[type=text]{background:var(--paper);border:1px solid var(--soft);border-radius:5px;padding:6px;width:100%}
+.psPair label{min-width:0}
+.psPair select{margin-top:4px}
+#psLayout p,.psFoot small{display:block;font-size:14px;color:var(--soft);margin:7px 0}
+#psLayout>h3:first-child{margin-top:0}
+.psLine{display:grid;grid-template-columns:22px minmax(0,1fr) repeat(3,33px);align-items:center;gap:4px;margin:7px 0}
+.psLine input[type=checkbox]{margin:0;width:19px;height:19px;accent-color:var(--teal)}
+#planStudio .psLine button{padding:6px 0;border:1px solid var(--grid);font-family:Arial,sans-serif}
+#psAdd{width:100%;border-style:dashed;margin-top:10px}
+.psFoot{padding:12px 16px;border-top:1px solid var(--grid)}
+.psFoot>label{white-space:nowrap}
+.psActions{flex-wrap:wrap}
+#psReset{margin-right:auto}
+#psError{display:block;color:var(--pen);font-size:14px}
+#book4 .psBlock{min-width:0;margin-top:.7em}
+#book4 .psBlock h2{font-family:var(--ps-title);font-size:1.625em;line-height:1.13}
+#book4 .psBlock h2:before{background:var(--ps-accent,var(--c));flex:none}
+#book4 .psBlock :is(input:not([type=checkbox]),button,textarea){font-family:var(--ps-text)}
+#book4 .psBlock :is(textarea,input[type=text],#spreadFocus){font-size:var(--ps-size)}
+#book4 .psBlock .wkb>span{font-size:.92em}
+#book4 .psBlock .bar i{background:var(--ps-accent,var(--green))}
+#book4 .psBlock input[type=checkbox]{accent-color:var(--ps-accent,var(--teal))}
+#book4 #addp{border:1px dashed var(--ink);padding:5px 10px}
+#book4 .psBlock :is(.openDate b,#spreadRange,.stat span){font-family:var(--ps-title)}
+#book4[data-modern] :is(.openDate b,#spreadRange,.stat span){font-size:1.07em}
+#book4[data-modern] .psBlock h2{font-size:1.23em}
+#book4[data-modern] .spreadDay{grid-template-columns:minmax(76px,auto) minmax(0,1fr) 34px}
+#book4[data-modern] .spreadDay .openDate{max-width:90px}
+#book4[data-one]{grid-template-columns:minmax(0,1fr)}
+#book4[data-one] .page:first-child{border:0}
+#book4[data-one] .page+.page:not([hidden]){border-top:3px double var(--ink)}
+#book4 .psBlock textarea{max-width:100%}
+#book4 .psBlock :is(button,input){max-width:100%}
+#book4 .psBlock .spreadDay.picked{background:color-mix(in srgb,var(--ps-accent,var(--teal)) 13%,var(--paper))}
+@container(max-width:260px){
+  #book4[data-modern] .spreadDay{grid-template-columns:1fr 32px}
+  #book4[data-modern] .spreadDay .openDate{max-width:none}
+}
+@media(max-width:480px){
+  #planStudio{width:100%;height:94dvh;max-height:100dvh;border-radius:14px 14px 0 0;margin:auto 0 0}
+  #planStudio #psTabs button,#planStudio .psActions button{font-size:15px;padding:6px}
+  #psBody{padding-inline:12px}
+  .psHead,.psFoot{padding:10px 12px}
+}
+@media(max-height:510px){#planStudio[open]{display:block;overflow:auto}#psBody{overflow:visible}}
+@media print{#monthlyTools{display:none}}
 </style>
 </head>
 <body>
@@ -719,6 +800,10 @@ body:has(#vbShow[open]){overflow:hidden}
 <button role="tab" aria-selected="false" data-s="weekly">Weekly plan</button>
 <button role="tab" aria-selected="false" data-s="vision" aria-controls="vision" id="visionTab">Vision Board</button>
 <button role="tab" aria-selected="false" data-s="book3">Settings</button>
+</div>
+<div id="monthlyTools" hidden>
+  <span id="psStatus"></span>
+  <button id="psOpen" class="solid" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 5h3m4 0h9M2 15h9m4 0h3"/><circle cx="7" cy="5" r="2"/><circle cx="13" cy="15" r="2"/></svg>Customize planner</button>
 </div>
 <div class="stage" id="stage"><div class="book" id="book">
 <section class="page" id="left" aria-label="Left page">
@@ -971,6 +1056,58 @@ body:has(#vbShow[open]){overflow:hidden}
 </section>
 </div></div>
 </main>
+<dialog id="planStudio" aria-labelledby="studioTitle">
+  <div class="psHead">
+    <h2 id="studioTitle">Customize planner</h2>
+    <button id="psClose" aria-label="Cancel customization">×</button>
+  </div>
+  <div id="psTabs" class="tabs">
+    <button data-ps="look" aria-selected="true">Paper &amp; type</button>
+    <button data-ps="layout" aria-selected="false">Layout &amp; sections</button>
+  </div>
+  <div id="psBody">
+    <div id="psLook">
+      <div id="psPreview" aria-label="Style preview">
+        <b id="psSample"></b>
+        <span><i></i> A little progress every day</span>
+      </div>
+      <h3>Palette</h3>
+      <div id="psPalettes"></div>
+      <div class="psPair">
+        <label class="psColor"><input type="color" id="psPaper">Paper</label>
+        <label class="psColor"><input type="color" id="psAccent">Accent</label>
+      </div>
+      <h3>Paper pattern</h3>
+      <div id="psPatterns"></div>
+      <label class="psRange">Spacing<input type="range" id="psSpacing" min="12" max="36" step="2"><output for="psSpacing" id="psGap"></output></label>
+      <div class="psPair">
+        <label>Type style<select id="psFont">
+          <option value="original">Notebook</option><option value="hand">Handwriting</option>
+          <option value="serif">Classic serif</option><option value="sans">Clean sans</option><option value="mono">Typewriter</option>
+        </select></label>
+        <label>Text size<select id="psSize"><option value="16">Standard</option><option value="18">Large</option><option value="20">Extra large</option></select></label>
+      </div>
+    </div>
+    <div id="psLayout" hidden>
+      <h3>Page layout</h3>
+      <div id="psModes">
+        <button data-mode="spread">Two pages</button>
+        <button data-mode="single">One column</button>
+      </div>
+      <p>Rename a section or use the arrows to move it. Uncheck it to hide it without losing any entries.</p>
+      <div id="psSections"></div>
+      <button id="psAdd">+ Add notes section</button>
+      <p id="psHint"></p>
+    </div>
+  </div>
+  <div class="psFoot">
+    <label>Save for<select id="psScope"><option value="month"></option><option value="default">Default across months</option></select></label>
+    <small id="psExplain"></small>
+    <div class="psActions"><button id="psReset">Reset design</button><button id="psCancel">Cancel</button><button id="psSave" class="solid">Save</button></div>
+    <span id="psError" role="alert"></span>
+  </div>
+</dialog>
+
 <dialog id="momentDialog" aria-labelledby="momentHeading">
   <form id="momentForm">
     <div class="calActions"><h2 id="momentHeading">Best moment</h2><button type="button" id="momentClose" aria-label="Close moment">×</button></div>
@@ -1115,6 +1252,7 @@ $("book2").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
 document.querySelectorAll("#spreads button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#spreads button").forEach(x=>x.setAttribute("aria-selected",x==b));
   document.querySelectorAll("#spreads [data-s]").forEach(tab=>$(tab.dataset.s).hidden=tab!==b);
   scrapbook.refresh();
+  planStudio.refresh();
   if(b.dataset.s==='vision') visionBoard.open();
   if(['vision','memoryCalendar'].includes(b.dataset.s)||['#calendar','#vision'].includes(location.hash)){
     const hash={vision:'#vision',memoryCalendar:'#calendar',weekly:'#week',book4:'#month'}[b.dataset.s]||'';
@@ -1830,7 +1968,210 @@ const scrapbook=(()=>{
   return {refresh,thumb,erase};
 })();
 
-function render(){head();legend();custom();table();mems();stats();moments();settings();ink();applyStyle();plan();weekPlanner.syncMonth();scrapbook.refresh()}
+// Planner settings change the presentation only. The same controls stay bound
+// to their original data when the user rearranges the notebook.
+const planStudio=(()=>{
+  const panel=$('planStudio'),book=$('book4'),pages=[$('planl'),$('planr')];
+  const titles={focus:'Plan for the month',tasks:'Plan checklist',weeks:'Weekly notes',agenda:'Weekly plan',next:'Notes for next month',note1:'Extra notes',note2:'Ideas',note3:'Reflections'};
+  const names=Object.keys(titles),extras=names.slice(5);
+  const palettes={
+    Original:['#fbfaf6','#2fb3a3'],Sage:['#f1f5ea','#498263'],Peach:['#fff1e5','#d3643d'],
+    Lilac:['#f4effe','#8660c1'],Ocean:['#eaf4ff','#2266bd'],Midnight:['#182034','#e7bf65']
+  };
+  const patterns={
+    Grid:'linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px)',
+    Dots:'radial-gradient(circle at center,var(--grid) 1.3px,transparent 1.55px)',
+    Lines:'linear-gradient(var(--grid) 1px,transparent 1px)',Plain:'none'
+  };
+  const fonts={
+    original:['Caveat,cursive','"Patrick Hand","Segoe Print","Comic Sans MS",cursive,sans-serif'],
+    hand:['Caveat,cursive','Caveat,"Segoe Print",cursive'],serif:['Georgia,serif','Georgia,serif'],
+    sans:['Arial,sans-serif','Arial,sans-serif'],mono:['monospace','monospace']
+  };
+  const defaults=()=>({palette:'Original',paper:'#fbfaf6',accent:'#2fb3a3',pattern:'Grid',space:18,font:'original',size:16,mode:'spread',labels:{},pages:[['focus','tasks','weeks'],['agenda','next']],hide:[]});
+  const blocks={},headers={};
+  let draft,originalKey;
+  function wrap(id,first,last){
+    const block=document.createElement('div');
+    block.className='psBlock';block.dataset.part=id;first.before(block);
+    let node=first;
+    while(node){const next=node.nextSibling;block.append(node);if(node===last)break;node=next}
+    blocks[id]=block;headers[id]=block.querySelector('h2');
+  }
+  const left=pages[0].querySelectorAll('h2');
+  wrap('focus',left[0],$('pf').parentElement);
+  wrap('tasks',left[1],$('addp'));
+  wrap('weeks',left[2],$('wk'));
+  wrap('agenda',$('weekSpread'),$('spreadMessage'));
+  wrap('next',$('pn').previousElementSibling,$('pn'));
+  for(const name of extras){
+    const block=document.createElement('div');
+    block.className='psBlock';block.dataset.part=name;
+    block.innerHTML='<h2 style="--c:var(--tab)"></h2><textarea rows="4" placeholder="Write here…"></textarea>';
+    const field=block.querySelector('textarea');
+    field.oninput=()=>{(M().plan.extraNotes??={})[name]=field.value;save()};
+    blocks[name]=block;headers[name]=block.firstElementChild;
+  }
+  function current(){
+    const cfg=M().plan.design||db.settings.monthlyDesign||{};
+    const d={...defaults(),...structuredClone(cfg)};
+    // Keep notes reachable after a reset or a change of default layout.
+    for(const key of extras)if(M().plan.extraNotes?.[key]&&!d.pages.flat().includes(key))d.pages[1].push(key);
+    return d;
+  }
+  function luminance(color){
+    const values=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
+    return values[0]*.2126+values[1]*.7152+values[2]*.0722;
+  }
+  function style(el,d){
+    const set=(key,v)=>v?el.style.setProperty('--'+key,v):el.style.removeProperty('--'+key);
+    const themed=d.palette!=='Original',light=luminance(d.paper)>.21;
+    set('paper',themed?d.paper:null);
+    set('ink',themed?(light?'#11131b':'#ffffff'):null);
+    set('soft',themed?'color-mix(in srgb,var(--ink) 78%,var(--paper))':null);
+    set('grid',themed||d.pattern==='Dots'?'color-mix(in srgb,var(--ink) '+(d.pattern==='Dots'?28:12)+'%,var(--paper))':null);
+    set('ps-accent',themed?d.accent:null);
+    set('pen',themed?'color-mix(in srgb,var(--ink) 78%,var(--ps-accent))':null);
+    set('today',themed?'color-mix(in srgb,var(--ps-accent) 20%,var(--paper))':null);
+    set('ps-space',d.space+'px');set('ps-pattern',patterns[d.pattern]);
+    set('ps-size',d.size+'px');set('ps-title',fonts[d.font][0]);set('ps-text',fonts[d.font][1]);
+    el.toggleAttribute('data-modern',!['original','hand'].includes(d.font));
+  }
+  function apply(d){
+    style(book,d);
+    const visible=d.pages.map(col=>col.filter(id=>!d.hide.includes(id)));
+    book.toggleAttribute('data-one',d.mode==='single'||visible.some(col=>!col.length));
+    for(const id of names){
+      const block=blocks[id],label=d.labels[id]?.trim()||titles[id];
+      headers[id].textContent=label;
+      if(extras.includes(id)){
+        const field=block.querySelector('textarea');
+        field.value=M().plan.extraNotes?.[id]||'';
+        field.setAttribute('aria-label',label);
+      }
+      if(!d.pages.flat().includes(id))block.remove();
+      block.hidden=d.hide.includes(id);
+    }
+    pages.forEach((page,i)=>{
+      page.hidden=!visible[i].length;
+      for(const id of d.pages[i])page.append(blocks[id]);
+    });
+    $('jumpSpread').hidden=d.hide.includes('agenda')||d.pages.flat().indexOf('agenda')<d.pages.flat().indexOf('focus');
+    $('jumpSpread').textContent='Go to '+(d.labels.agenda?.trim()||'weekly plan')+' ↓';
+  }
+  function refresh(){
+    $('monthlyTools').hidden=book.hidden;
+    if(book.hidden)return;
+    if(panel.open){panel.close()}
+    const design=current();apply(design);
+    $('psStatus').textContent=design.palette+' · '+design.pattern+(M().plan.design?' · This month':'');
+  }
+  function preview(){
+    apply(draft);
+    style($('psPreview'),draft);
+    $('psSample').textContent=draft.labels.focus?.trim()||titles.focus;
+    for(const [field,key] of [['psPaper','paper'],['psAccent','accent'],['psFont','font'],['psSize','size'],['psSpacing','space']]){
+      if($(field).value!==String(draft[key]))$(field).value=draft[key];
+    }
+    $('psGap').textContent=draft.space+' px';
+    $('psSpacing').disabled=draft.pattern==='Plain';
+    for(const key of ['palette','pattern','mode']){
+      for(const b of panel.querySelectorAll('[data-'+key+']'))b.setAttribute('aria-pressed',b.dataset[key]===draft[key]);
+    }
+  }
+  $('psPalettes').innerHTML=Object.entries(palettes).map(([key,[paper,accent]])=>'<button data-palette="'+key+'"><i style="background:linear-gradient(110deg,'+paper+' 68%,'+accent+' 68%)"></i>'+key+'</button>').join('');
+  $('psPatterns').innerHTML=Object.entries(patterns).map(([key,value])=>'<button data-pattern="'+key+'"><i style="background-image:'+value+'"></i>'+key+'</button>').join('');
+  function layout(){
+    const single=draft.mode==='single';
+    $('psSections').innerHTML=draft.pages.map((col,side)=>'<h3>'+(single?['First group','Second group']:['Left page','Right page'])[side]+'</h3>'+col.map((id,i)=>{
+      const label=titles[id],vis=!draft.hide.includes(id);
+      const move=(action,button,title,disabled=false)=>'<button data-move="'+action+'" title="'+title+'" aria-label="'+title+'" '+(disabled?'disabled':'')+'>'+button+'</button>';
+      return '<div class="psLine" data-block="'+id+'"><input type="checkbox" aria-label="Show '+label+'" '+(vis?'checked':'')+'><input type="text" maxlength="55" aria-label="Rename '+label+'" placeholder="'+label+'" value="'+esc(draft.labels[id]??label)+'">'+
+        move('up','↑','Move '+label+' up',i===0)+move('down','↓','Move '+label+' down',i===col.length-1)+move('across',side?'←':'→','Move '+label+' to the other '+(single?'group':'page'))+'</div>';
+    }).join('')).join('');
+    $('psAdd').disabled=extras.every(key=>draft.pages.flat().includes(key));
+    $('psHint').textContent=$('psAdd').disabled?'All three extra notes sections are available above.':'On narrow screens the pages stack vertically.';
+  }
+  function tab(key){
+    $('psLook').hidden=key!=='look';$('psLayout').hidden=key!=='layout';
+    for(const b of $('psTabs').children)b.setAttribute('aria-selected',b.dataset.ps===key);
+    $('psBody').scrollTop=0;
+  }
+  $('psScope').onchange=()=>{
+    $('psExplain').textContent=$('psScope').value==='default'?'Applies here and to months without their own design. Entries stay separate.':'Only this month changes. Your plans and notes stay in place.';
+  };
+  $('psOpen').onclick=()=>{
+    originalKey=mk();draft=current();
+    $('psScope').options[0].textContent=ym.toLocaleDateString('en',{month:'long',year:'numeric'});
+    $('psScope').value='month';$('psScope').onchange();
+    $('psError').textContent='';tab('look');layout();preview();
+    panel.showModal();
+  };
+  panel.onclose=()=>{draft=null;refresh()};
+  $('psClose').onclick=$('psCancel').onclick=()=>panel.close();
+  $('psReset').onclick=()=>{
+    const basic=defaults();
+    for(const id of extras)if(M().plan.extraNotes?.[id]){
+      basic.pages[1].push(id);
+      basic.labels[id]=draft.labels[id]||current().labels[id]||titles[id];
+    }
+    draft=basic;layout();preview();$('psError').textContent='';
+  };
+  $('psSave').onclick=()=>{
+    if(originalKey!==mk()){panel.close();return}
+    const p=M().plan,old=p.design,previous=db.settings.monthlyDesign;
+    if($('psScope').value==='default'){db.settings.monthlyDesign=draft;delete p.design}
+    else p.design=draft;
+    try{localStorage.setItem(KEY,JSON.stringify(db))}
+    catch{p.design=old;db.settings.monthlyDesign=previous;$('psError').textContent='Unable to save. Check your browser storage.';return}
+    save();panel.close();
+  };
+  $('psBody').oninput=e=>{
+    const t=e.target,line=t.closest('[data-block]');
+    $('psError').textContent='';
+    if(line){
+      const key=line.dataset.block;
+      if(t.type==='checkbox'){
+        if(!t.checked&&draft.pages.flat().length-draft.hide.length===1){
+          t.checked=true;$('psError').textContent='Keep at least one section visible.';return;
+        }
+        draft.hide=draft.hide.filter(k=>k!==key);if(!t.checked)draft.hide.push(key);
+      }else draft.labels[key]=t.value;
+    }else if(t.id==='psPaper'||t.id==='psAccent'){
+      draft.palette='Custom';draft.paper=$('psPaper').value;draft.accent=$('psAccent').value;
+    }else if(t.id==='psFont')draft.font=t.value;
+    else if(t.id==='psSpacing')draft.space=+t.value;
+    else if(t.id==='psSize')draft.size=+t.value;
+    else return;
+    preview();
+  };
+  $('psTabs').onclick=e=>{if(e.target.dataset.ps)tab(e.target.dataset.ps)};
+  $('psBody').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    $('psError').textContent='';
+    const {palette,pattern,mode,move}=b.dataset;
+    let focus;
+    if(palette){draft.palette=palette;[draft.paper,draft.accent]=palettes[palette]}
+    else if(pattern)draft.pattern=pattern;
+    else if(mode){draft.mode=mode;layout()}
+    else if(b.id==='psAdd'){
+      const id=extras.find(key=>!draft.pages.flat().includes(key));if(!id)return;
+      draft.pages[1].push(id);layout();
+      focus=panel.querySelector('[data-block="'+id+'"] input[type=text]');
+    }else if(move){
+      const id=b.closest('[data-block]').dataset.block,side=draft.pages.findIndex(col=>col.includes(id));
+      const col=draft.pages[side],i=col.indexOf(id);
+      col.splice(i,1);
+      if(move==='across')draft.pages[1-side].push(id);
+      else col.splice(i+(move==='up'?-1:1),0,id);
+      layout();focus=panel.querySelector('[data-block="'+id+'"] [data-move="'+move+'"]');
+    }
+    preview();if(focus){focus.focus();if(focus.select)focus.select()}
+  };
+  return {refresh};
+})();
+
+function render(){head();legend();custom();table();mems();stats();moments();settings();ink();applyStyle();plan();weekPlanner.syncMonth();scrapbook.refresh();planStudio.refresh()}
 $("right").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;const k=b.dataset.k,n=+b.dataset.n,i=+b.dataset.i,d=D(n);
 if(k=="h"||k=="p")d[k][i]=hyb()?((d[k][i]||0)+1)%4:(d[k][i]?0:1);else if(k=="mo")d.mo=d.mo==i?0:i;else if(k=="q")d.q=d.q?0:1;else if(k=="w")d.w=d.w==i?i-1:i;
 save();table();stats()});
